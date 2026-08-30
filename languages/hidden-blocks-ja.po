@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hidden Blocks 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hidden-blocks\n"
-"POT-Creation-Date: 2026-08-30T10:13:06+00:00\n"
+"POT-Creation-Date: 2026-08-30T14:00:12+00:00\n"
 "PO-Revision-Date: 2026-08-30T10:11:14+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -39,6 +39,26 @@ msgstr ""
 #: hidden-blocks.php
 msgid "Takashi Fujisaki"
 msgstr "Takashi Fujisaki"
+
+#. translators: 1: start date and time. 2: end date and time.
+#: build/index.js
+msgid "%1$s → %2$s"
+msgstr "%1$s → %2$s"
+
+#. translators: %s: start date and time.
+#: build/index.js
+msgid "From %s"
+msgstr "%sから"
+
+#. translators: %s: end date and time.
+#: build/index.js
+msgid "Until %s"
+msgstr "%sまで"
+
+#. translators: %s: the schedule, already formatted.
+#: build/index.js
+msgid "Hidden now: %s"
+msgstr "非表示中: %s"
 
 #: build/index.js
 msgid "Clear"
