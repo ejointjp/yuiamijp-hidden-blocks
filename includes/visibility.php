@@ -30,8 +30,20 @@ function hidden_blocks_parse_datetime( $value, DateTimeZone $timezone ) {
 	}
 
 	$parsed = DateTimeImmutable::createFromFormat( 'Y-m-d\TH:i:s', $value, $timezone );
+	if ( false === $parsed ) {
+		return null;
+	}
 
-	return ( false === $parsed ) ? null : $parsed;
+	// 形式が合っていても月日時分秒が範囲外だとcreateFromFormatはfalseにならず、
+	// ロールオーバーして実在する別日時を返してしまう(例: 2026-02-30T10:00:00 → 2026-03-02 10:00:00)。
+	// 範囲外は警告・エラーとして記録されるため、getLastErrors()で弾く。壊れた値を
+	// 意図しない実在日時として受理してしまうと、フェイルオープンの前提が崩れる。
+	$errors = DateTimeImmutable::getLastErrors();
+	if ( $errors && ( $errors['warning_count'] > 0 || $errors['error_count'] > 0 ) ) {
+		return null;
+	}
+
+	return $parsed;
 }
 
 /**

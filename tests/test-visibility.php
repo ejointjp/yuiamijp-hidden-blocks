@@ -46,6 +46,10 @@ hb_assert_same( true, hidden_blocks_is_hidden( array( 'hiddenBlocksStart' => '20
 hb_assert_same( false, hidden_blocks_is_hidden( array( 'hiddenBlocksStart' => 'banana' ), $now, $tz ), 'invalid start ignored' );
 hb_assert_same( false, hidden_blocks_is_hidden( array( 'hiddenBlocksEnd' => 'not-a-date' ), $now, $tz ), 'invalid end ignored' );
 
+// 形式は合っているが範囲外（ロールオーバーで実在する別日時に化ける） → 無視して表示。
+hb_assert_same( false, hidden_blocks_is_hidden( array( 'hiddenBlocksStart' => '2026-13-45T99:99:99' ), $now, $tz ), 'out-of-range start ignored' );
+hb_assert_same( false, hidden_blocks_is_hidden( array( 'hiddenBlocksEnd' => '2026-02-30T10:00:00' ), $now, $tz ), 'nonexistent end date ignored' );
+
 // 形式違い（秒なし）も不正扱い → 無視して表示。
 hb_assert_same( false, hidden_blocks_is_hidden( array( 'hiddenBlocksStart' => '2026-08-30T12:00' ), $now, $tz ), 'seconds-less format ignored' );
 
