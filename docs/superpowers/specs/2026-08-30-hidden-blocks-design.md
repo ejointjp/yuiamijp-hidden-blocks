@@ -1,0 +1,91 @@
+# Hidden Blocks 設計書
+
+作成日: 2026-08-30
+
+## 概要
+
+任意のブロックを日時指定で表示・非表示するWordPressプラグイン。競合（Block Visibility等）は多機能ゆえに重く複雑。本プラグインは「設定画面ゼロ・項目2つだけ」のシンプルさを売りにする。
+
+- プラグイン名: Hidden Blocks
+- slug: `hidden-blocks`
+- 配布先: wordpress.org（申請前に同名プラグインが既存でないか検索確認する）
+- v1スコープ: 表示開始日時・表示終了日時のみ。逆モード（期間中だけ非表示）や曜日・時間帯の繰り返しは対象外（将来バージョン候補）
+
+## 実装方式
+
+ブロック属性＋サーバーサイド`render_block`フィルタ方式。
+
+- エディタ側で全ブロックに属性を注入し、サイドバーにスケジュール設定パネルを追加する
+- フロント側は`render_block`フィルタで判定し、期間外はHTML出力自体を空にする
+- 出力そのものが消えるためSEO安全・コンテンツ漏洩なし。コア・サードパーティの全ブロックとネストブロックに自動対応
+
+## ファイル構成
+
+```
+hidden-blocks/
+├── hidden-blocks.php   # メイン。render_blockフィルタ＋エディタアセット登録
+├── src/
+│   ├── index.js        # 属性注入＋サイドバーパネル＋エディタ内バッジ
+│   └── editor.scss     # バッジ・薄表示スタイル
+├── build/              # wp-scripts build出力
+├── readme.txt
+└── languages/          # .pot
+```
+
+- ビルドは`@wordpress/scripts`一本（エディタ拡張型。create-blockの雛形は使わない）
+- 接頭辞: PHP関数`hidden_blocks_`、定数`HIDDEN_BLOCKS_`
+
+## データ設計
+
+- 全ブロック型に属性2つを注入する: `hiddenBlocksStart` / `hiddenBlocksEnd`（type: string、デフォルトなし）
+- 値はサイトタイムゾーンのローカル日時文字列`YYYY-MM-DDTHH:mm:ss`（Gutenberg標準DateTimePickerの出力形式）。UTC変換せず保存し、サイトのタイムゾーン変更後も「壁時計時刻」を維持する
+- 属性はブロックのHTMLコメントデリミタに保存される。DB追加テーブルなし、post_content内で完結。ダイナミックブロックでも`render_block`の`$block['attrs']`で読める
+- 未設定ブロックは属性自体を持たない。保存データを汚染せず、プラグイン無効化後もブロックは壊れない
+
+## エディタUI
+
+`src/index.js`で以下のフィルタを使う。
+
+- `blocks.registerBlockType`: 全ブロックに属性2つを追加
+- `editor.BlockEdit`（HOC）: InspectorControlsに「表示スケジュール」パネルを追加。デフォルトで閉じる
+  - パネル中身は「表示開始」「表示終了」のDateTimePicker各1。未設定時は「設定」ボタンでピッカー展開、設定済みは日時表示＋クリアボタン
+  - 開始≧終了の場合はパネル内に警告文を表示する（保存は妨げない）
+- `editor.BlockListBlock`: スケジュール設定済みブロックにCSSクラスを付与
+  - 設定あり: ブロック右上に時計アイコンバッジ（`::after`＋dashicons）
+  - 現在日時が期間外: `opacity: 0.5`＋バッジ色変更。「今フロントに出ていない」ことが編集中に一目でわかる
+- 対象外ブロックはなし（全ブロック対応）。再利用ブロック（`core/block`）は中身側で設定する運用（ラッパー自体にも設定可、両方効く）
+
+## フロント判定
+
+`hidden-blocks.php`の`render_block`フィルタ。
+
+```
+$attrsにhiddenBlocksStart/Endがない → そのまま返す（早期return、オーバーヘッド実質ゼロ）
+now = current_datetime()（サイトタイムゾーン）
+startあり かつ now < start  → return ''
+endあり   かつ now ≧ end   → return ''
+それ以外 → そのまま返す
+```
+
+- 不正な日時文字列（手書き改変等）はその条件を無視して表示する（フェイルオープン。編集者の意図のデフォルトはコンテンツ表示のため、表示側に倒す）
+- 管理画面・REST経由の編集時は`render_block`が発火しないため、エディタでは常に中身が見える（意図通り）
+
+## エッジケース
+
+- ページキャッシュ環境では切替が即時反映されない。readme.txtのFAQに明記する（キャッシュ寿命の短縮または切替時刻後のパージを案内）。プラグイン側の対策コードはv1では入れない
+- 期間外に消すのは出力のみで、post_content内にデータは残る。`render_block`はフィード出力にも効くため、RSS・検索インデックス経由の漏洩はない
+- ウィジェットエリアでもブロックであれば`render_block`が効く。クラシックエディタ本文は対象外
+- アンインストール: DBに独自データがないためuninstall処理は不要。属性はpost_contentに残るが無害（WPは未知の属性を無視する）
+
+## テスト
+
+- PHPUnit（`wp-env`＋`@wordpress/env`）で判定ロジックのユニットテスト: 開始前・期間中・終了後・境界値・不正文字列・属性なし
+- E2Eはv1では書かない。エディタUIはwpdocker実サイトで手動確認する
+
+## lint / CI / 配布
+
+- `/wp-lint-setup`でphpcs（WPCS）＋wp-scripts lintを導入
+- `.github/`にci.yml（lint＋test）とdependabot.ymlを置く
+- i18n: `Text Domain: hidden-blocks`。表示文字列は英語で書き、.potを生成。日本語カタログ（ja.po/mo）を同梱する
+- 公開は`/wp-plugin-publish`のGitHub Actionsデプロイ（10up action）
+- readme.txt: 「設定画面ゼロ。項目2つだけ」をタグラインにする
