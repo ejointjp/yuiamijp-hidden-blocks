@@ -1,0 +1,25 @@
+{
+	"name": "hidden-blocks",
+	"version": "0.1.0",
+	"private": true,
+	"packageManager": "pnpm@11.22.0",
+	"description": "Show or hide any block on a schedule.",
+	"scripts": {
+		"start": "wp-scripts start",
+		"build": "wp-scripts build",
+		"format": "wp-scripts format src",
+		"i18n": "bash bin/i18n.sh",
+		"lint:js": "wp-scripts lint-js src",
+		"lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
+		"lint:php": "phpcs",
+		"format:php": "phpcbf",
+		"test:php": "bash -c 'for f in tests/test-*.php; do php \"$f\" || exit 1; done'",
+		"lint:all": "pnpm run lint:js && pnpm run lint:css && pnpm run lint:php",
+		"packages-update": "wp-scripts packages-update"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^33.0.0"
+	},
+	"author": "Takashi Fujisaki",
+	"license": "GPL-2.0-or-later"
+}
