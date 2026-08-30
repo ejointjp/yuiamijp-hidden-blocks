@@ -1,0 +1,59 @@
+<?php
+/**
+ * 表示スケジュールの判定ロジック。
+ *
+ * WordPress関数に依存しない純粋関数のみを置く（スタンドアロンテスト対象）。
+ * 現在日時とタイムゾーンは呼び出し側（hidden-blocks.php）が
+ * current_datetime() / wp_timezone() から渡す。
+ *
+ * @package Hidden_Blocks
+ */
+
+if ( ! defined( 'ABSPATH' ) && ! defined( 'HIDDEN_BLOCKS_TEST_PLUGIN_DIR' ) ) {
+	exit;
+}
+
+/**
+ * 属性の日時文字列をDateTimeImmutableに変換する。
+ *
+ * 形式は Y-m-d\TH:i:s 固定（エディタのDateTimePickerが出力する形式）。
+ * 形式外の値はnullを返し、呼び出し側でその条件を無視する。壊れた値のせいで
+ * 本来表示すべきコンテンツを消さないためのフェイルオープン。
+ *
+ * @param mixed        $value    属性値。
+ * @param DateTimeZone $timezone サイトのタイムゾーン。
+ * @return DateTimeImmutable|null 変換結果。形式外はnull。
+ */
+function hidden_blocks_parse_datetime( $value, DateTimeZone $timezone ) {
+	if ( ! is_string( $value ) || '' === $value ) {
+		return null;
+	}
+
+	$parsed = DateTimeImmutable::createFromFormat( 'Y-m-d\TH:i:s', $value, $timezone );
+
+	return ( false === $parsed ) ? null : $parsed;
+}
+
+/**
+ * ブロックを今隠すべきかを判定する。
+ *
+ * 境界の扱い: 開始日時ちょうどは表示、終了日時ちょうどは非表示（半開区間 [start, end)）。
+ *
+ * @param array             $attrs    ブロック属性。
+ * @param DateTimeImmutable $now      現在日時。
+ * @param DateTimeZone      $timezone サイトのタイムゾーン。
+ * @return bool 隠すべきならtrue。
+ */
+function hidden_blocks_is_hidden( array $attrs, DateTimeImmutable $now, DateTimeZone $timezone ) {
+	$start = hidden_blocks_parse_datetime( isset( $attrs['hiddenBlocksStart'] ) ? $attrs['hiddenBlocksStart'] : null, $timezone );
+	if ( null !== $start && $now < $start ) {
+		return true;
+	}
+
+	$end = hidden_blocks_parse_datetime( isset( $attrs['hiddenBlocksEnd'] ) ? $attrs['hiddenBlocksEnd'] : null, $timezone );
+	if ( null !== $end && $now >= $end ) {
+		return true;
+	}
+
+	return false;
+}
