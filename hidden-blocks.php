@@ -97,12 +97,18 @@ function hidden_blocks_enqueue_editor_assets() {
 		return;
 	}
 	$asset = require $asset_file;
+	if ( ! is_array( $asset ) ) {
+		return;
+	}
+
+	$dependencies = isset( $asset['dependencies'] ) ? $asset['dependencies'] : array();
+	$version      = isset( $asset['version'] ) ? $asset['version'] : HIDDEN_BLOCKS_VERSION;
 
 	wp_enqueue_script(
 		'hidden-blocks-editor',
 		HIDDEN_BLOCKS_PLUGIN_URL . 'build/index.js',
-		$asset['dependencies'],
-		$asset['version'],
+		$dependencies,
+		$version,
 		true
 	);
 	wp_set_script_translations( 'hidden-blocks-editor', 'hidden-blocks', HIDDEN_BLOCKS_PLUGIN_DIR . 'languages' );
@@ -112,8 +118,10 @@ function hidden_blocks_enqueue_editor_assets() {
 			'hidden-blocks-editor',
 			HIDDEN_BLOCKS_PLUGIN_URL . 'build/index.css',
 			array( 'dashicons' ),
-			$asset['version']
+			$version
 		);
+		// RTLサイトではbuild/index-rtl.css（バッジが左側）に差し替える。
+		wp_style_add_data( 'hidden-blocks-editor', 'rtl', 'replace' );
 	}
 }
 add_action( 'enqueue_block_editor_assets', 'hidden_blocks_enqueue_editor_assets' );
