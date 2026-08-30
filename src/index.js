@@ -215,7 +215,18 @@ const withScheduleIndicator = createHigherOrderComponent(
 					? ' hidden-blocks-hidden-now'
 					: '' );
 
-			return <BlockListBlock { ...props } className={ className } />;
+			// 他プラグインが同じeditor.BlockListBlockフィルタで付けたクラスを
+			// 消さないよう、上書きせず連結する。
+			return (
+				<BlockListBlock
+					{ ...props }
+					className={
+						props.className
+							? props.className + ' ' + className
+							: className
+					}
+				/>
+			);
 		};
 	},
 	'withScheduleIndicator'
