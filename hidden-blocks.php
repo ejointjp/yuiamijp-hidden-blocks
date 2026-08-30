@@ -29,7 +29,8 @@ require HIDDEN_BLOCKS_PLUGIN_DIR . 'includes/visibility.php';
  * スケジュール期間外のブロックの出力を空にする。
  *
  * 属性を持たないブロックは即returnするため、通常のページ表示への
- * オーバーヘッドは実質ゼロ。
+ * オーバーヘッドは実質ゼロ。block-rendererルート（エディタのプレビュー）は
+ * hidden_blocks_is_block_renderer_request() で除外する。
  *
  * @param string $block_content ブロックのHTML出力。
  * @param array  $block         パース済みブロック（attrs含む）。
@@ -40,6 +41,10 @@ function hidden_blocks_filter_render_block( $block_content, $block ) {
 		return $block_content;
 	}
 
+	if ( hidden_blocks_is_block_renderer_request() ) {
+		return $block_content;
+	}
+
 	if ( hidden_blocks_is_hidden( $block['attrs'], current_datetime(), wp_timezone() ) ) {
 		return '';
 	}
@@ -47,6 +52,41 @@ function hidden_blocks_filter_render_block( $block_content, $block ) {
 	return $block_content;
 }
 add_filter( 'render_block', 'hidden_blocks_filter_render_block', 10, 2 );
+
+/**
+ * 現在のリクエストがブロックエディタのプレビュー描画（block-rendererルート）かを判定する。
+ *
+ * なぜblock-rendererだけ除外するのか: `/wp/v2/block-renderer/<name>` はエディタが
+ * ServerSideRender用に叩く専用エンドポイントで、内部で render_block() を通す。ここに
+ * スケジュール判定を効かせたままだと、core/rss・core/archives・core/calendar・
+ * core/latest-comments などSSRに依存するブロックはスケジュール設定中エディタ上で
+ * ずっと空欄になり、中身を見ながら設定できなくなる。
+ *
+ * なぜREST全体を除外しないのか: 他のRESTルート（例: /wp/v2/posts の content.rendered）は
+ * ヘッドレス配信などでそのまま外部に公開されうる。REST全体でフィルタを外すと、期間外の
+ * ブロックの内容がAPI経由で漏れてしまう。そのため除外はblock-rendererルートに限定する。
+ *
+ * ルート判定は名前空間を決め打ちせず、パスに `/block-renderer/` を含むかで見る。現在の
+ * RESTルートが取得できない場合（$GLOBALS['wp']が無い等）は「block-rendererではない」と
+ * 扱い、通常どおりフィルタを効かせる（フェイルセーフ側）。
+ *
+ * @return bool block-rendererルートへのRESTリクエスト中ならtrue。
+ */
+function hidden_blocks_is_block_renderer_request() {
+	if ( ! defined( 'REST_REQUEST' ) || ! REST_REQUEST ) {
+		return false;
+	}
+
+	$route = isset( $GLOBALS['wp']->query_vars['rest_route'] )
+		? $GLOBALS['wp']->query_vars['rest_route']
+		: '';
+
+	if ( ! is_string( $route ) || '' === $route ) {
+		return false;
+	}
+
+	return false !== strpos( $route, '/block-renderer/' );
+}
 
 /**
  * ブロックエディタ用のスクリプトとスタイルを読み込む。
