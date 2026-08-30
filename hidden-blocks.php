@@ -89,39 +89,75 @@ function hidden_blocks_is_block_renderer_request() {
 }
 
 /**
- * ブロックエディタ用のスクリプトとスタイルを読み込む。
+ * build/index.asset.php から依存と版を読む。
+ *
+ * @return array|null dependencies と version。読めなければnull。
  */
-function hidden_blocks_enqueue_editor_assets() {
+function hidden_blocks_get_editor_asset() {
 	$asset_file = HIDDEN_BLOCKS_PLUGIN_DIR . 'build/index.asset.php';
 	if ( ! file_exists( $asset_file ) ) {
-		return;
-	}
-	$asset = require $asset_file;
-	if ( ! is_array( $asset ) ) {
-		return;
+		return null;
 	}
 
-	$dependencies = isset( $asset['dependencies'] ) ? $asset['dependencies'] : array();
-	$version      = isset( $asset['version'] ) ? $asset['version'] : HIDDEN_BLOCKS_VERSION;
+	$asset = require $asset_file;
+	if ( ! is_array( $asset ) ) {
+		return null;
+	}
+
+	return array(
+		'dependencies' => isset( $asset['dependencies'] ) ? $asset['dependencies'] : array(),
+		'version'      => isset( $asset['version'] ) ? $asset['version'] : HIDDEN_BLOCKS_VERSION,
+	);
+}
+
+/**
+ * ブロックエディタ用のスクリプトを読み込む。
+ */
+function hidden_blocks_enqueue_editor_assets() {
+	$asset = hidden_blocks_get_editor_asset();
+	if ( null === $asset ) {
+		return;
+	}
 
 	wp_enqueue_script(
 		'hidden-blocks-editor',
 		HIDDEN_BLOCKS_PLUGIN_URL . 'build/index.js',
-		$dependencies,
-		$version,
+		$asset['dependencies'],
+		$asset['version'],
 		true
 	);
 	wp_set_script_translations( 'hidden-blocks-editor', 'hidden-blocks', HIDDEN_BLOCKS_PLUGIN_DIR . 'languages' );
-
-	if ( file_exists( HIDDEN_BLOCKS_PLUGIN_DIR . 'build/index.css' ) ) {
-		wp_enqueue_style(
-			'hidden-blocks-editor',
-			HIDDEN_BLOCKS_PLUGIN_URL . 'build/index.css',
-			array( 'dashicons' ),
-			$version
-		);
-		// RTLサイトではbuild/index-rtl.css（バッジが左側）に差し替える。
-		wp_style_add_data( 'hidden-blocks-editor', 'rtl', 'replace' );
-	}
 }
 add_action( 'enqueue_block_editor_assets', 'hidden_blocks_enqueue_editor_assets' );
+
+/**
+ * エディタ内の目印のスタイルを読み込む。
+ *
+ * WordPress 6.3以降、投稿エディタのキャンバスはiframeで描画される。
+ * enqueue_block_editor_assets で登録したスタイルはiframeの外側にしか入らないため、
+ * ブロックに付けた目印のCSSがまったく効かない。iframeの中まで届くのは
+ * enqueue_block_assets なので、スタイルだけそちらで読み込む。
+ * このフックはフロントでも発火するが、目印はエディタ専用のためis_admin()で限定する。
+ */
+function hidden_blocks_enqueue_editor_styles() {
+	if ( ! is_admin() ) {
+		return;
+	}
+
+	if ( ! file_exists( HIDDEN_BLOCKS_PLUGIN_DIR . 'build/index.css' ) ) {
+		return;
+	}
+
+	$asset   = hidden_blocks_get_editor_asset();
+	$version = null === $asset ? HIDDEN_BLOCKS_VERSION : $asset['version'];
+
+	wp_enqueue_style(
+		'hidden-blocks-editor',
+		HIDDEN_BLOCKS_PLUGIN_URL . 'build/index.css',
+		array( 'dashicons' ),
+		$version
+	);
+	// RTLサイトではbuild/index-rtl.css（バッジが左側）に差し替える。
+	wp_style_add_data( 'hidden-blocks-editor', 'rtl', 'replace' );
+}
+add_action( 'enqueue_block_assets', 'hidden_blocks_enqueue_editor_styles' );
