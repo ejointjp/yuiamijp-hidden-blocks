@@ -1,0 +1,55 @@
+=== Hidden Blocks ===
+Contributors: ejointjp
+Tags: blocks, schedule, visibility, hide, date
+Requires at least: 6.6
+Tested up to: 7.1
+Stable tag: 0.1.0
+Requires PHP: 7.4
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Show or hide any block on a schedule. No settings screen — just two fields on every block.
+
+== Description ==
+
+Hidden Blocks adds a simple visibility schedule to every block. Pick a start date, an end date, or both, and the block is shown only inside that window. Outside the window, the block's HTML is not rendered at all.
+
+Built to stay simple:
+
+* No settings screen. Install it and every block gets a "Visibility schedule" panel.
+* Two fields per block: "Show from" and "Show until". That's it.
+* Works with every block — core, third-party, and nested blocks.
+* Output is removed server-side, so hidden content never leaks into HTML, feeds, or search results.
+* A clock badge marks scheduled blocks in the editor. Blocks that are currently hidden on the front end appear dimmed in the editor, so you can spot them at a glance.
+* Times follow your site's timezone setting.
+* No settings, no database tables. Nothing is left behind on uninstall.
+
+== Installation ==
+
+1. Upload the plugin files to the `/wp-content/plugins/hidden-blocks` directory, or install the plugin through the WordPress plugins screen directly.
+2. Activate the plugin through the 'Plugins' screen in WordPress.
+3. Select any block in the editor and open the "Visibility schedule" panel in the sidebar.
+
+== Frequently Asked Questions ==
+
+= A block did not appear or disappear at the scheduled time =
+
+If you use a page cache (a caching plugin or server-side cache), the change appears when the cached page expires. Shorten the cache lifetime or purge the cache after the scheduled time.
+
+= Does hiding a block delete its content? =
+
+No. The content stays in the editor. Only the front-end output is suppressed while the block is outside its schedule.
+
+= Which timezone is used? =
+
+The site timezone from Settings → General.
+
+== Screenshots ==
+
+1. The "Visibility schedule" panel in the block sidebar.
+2. Scheduled blocks are marked with a badge in the editor.
+
+== Changelog ==
+
+= 0.1.0 =
+* Initial release.
