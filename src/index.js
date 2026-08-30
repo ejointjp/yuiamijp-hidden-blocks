@@ -193,4 +193,35 @@ addFilter(
 	withSchedulePanel
 );
 
-export { DATE_FORMAT, isHiddenNow };
+/**
+ * スケジュール設定済みブロックにエディタ内で目印クラスを付けるHOC。
+ *
+ * - hidden-blocks-scheduled: 設定あり（時計バッジを表示）
+ * - hidden-blocks-hidden-now: 現在が期間外（薄表示＋バッジを非表示アイコンに）
+ */
+const withScheduleIndicator = createHigherOrderComponent(
+	( BlockListBlock ) => {
+		return ( props ) => {
+			const { hiddenBlocksStart, hiddenBlocksEnd } =
+				props.attributes || {};
+
+			if ( ! hiddenBlocksStart && ! hiddenBlocksEnd ) {
+				return <BlockListBlock { ...props } />;
+			}
+
+			const className =
+				'hidden-blocks-scheduled' +
+				( isHiddenNow( hiddenBlocksStart, hiddenBlocksEnd )
+					? ' hidden-blocks-hidden-now'
+					: '' );
+
+			return <BlockListBlock { ...props } className={ className } />;
+		};
+	},
+	'withScheduleIndicator'
+);
+addFilter(
+	'editor.BlockListBlock',
+	'hidden-blocks/schedule-indicator',
+	withScheduleIndicator
+);
