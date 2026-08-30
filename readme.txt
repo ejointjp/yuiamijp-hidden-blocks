@@ -19,7 +19,7 @@ Built to stay simple:
 * No settings screen. Install it and every block gets a "Visibility schedule" panel.
 * Two fields per block: "Show from" and "Show until". That's it.
 * Works with every block — core, third-party, and nested blocks.
-* Output is removed server-side, so hidden content never leaks into HTML, feeds, or search results.
+* Output is removed server-side, so hidden content never leaks into HTML, feeds, or search engines.
 * A clock badge marks scheduled blocks in the editor. Blocks that are currently hidden on the front end appear dimmed in the editor, so you can spot them at a glance.
 * Times follow your site's timezone setting.
 * No settings, no database tables. Nothing is left behind on uninstall.
@@ -39,6 +39,10 @@ If you use a page cache (a caching plugin or server-side cache), the change appe
 = Does hiding a block delete its content? =
 
 No. The content stays in the editor. Only the front-end output is suppressed while the block is outside its schedule.
+
+= Can hidden content still show up in WordPress's site search? =
+
+Yes. A hidden block's text is still stored as part of the post, and WordPress's built-in site search matches against that stored content. So the post itself can still appear in site search results because of words inside a currently hidden block, even though the block's output stays suppressed on the page. Don't rely on this plugin to hide sensitive information.
 
 = Which timezone is used? =
 
