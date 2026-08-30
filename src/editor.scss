@@ -9,14 +9,24 @@
 .hidden-blocks-scheduled {
 	position: relative;
 
+	// バッジをブロックの外側に出しているため、その分の余白を確保する。
+	// 確保しないと、直前のブロックやコンテナの上端にバッジが重なる。
+	// グループやカラムの先頭ブロックには、theme.json由来の
+	// `:root :where(.is-layout-flow) > :first-child { margin-block-start: 0 }`
+	// が当たる。詳細度が同じ(0,2,0)で後に読まれるため、クラスを重ねても勝てない。
+	// テーマによって強さの変わる相手なので !important で確保する。
+	margin-top: 28px !important;
+
 	// 時計アイコン＋設定日時（スケジュール設定あり）。
 	&::after {
 		content: "\f145\00a0" attr(data-hidden-blocks-label);
 		position: absolute;
 		// ブロックの外側（上のブロックとの余白）に逃がす。内側に置くと
 		// 本文1行目の右端に重なって文字が読めなくなるため。
-		top: -20px;
+		// bottom基準にして、フォントサイズが変わっても位置がずれないようにする。
+		bottom: 100%;
 		right: 0;
+		margin-bottom: 2px;
 		z-index: 10;
 		max-width: 100%;
 		overflow: hidden;
