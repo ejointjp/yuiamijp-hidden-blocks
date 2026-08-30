@@ -142,8 +142,8 @@ function ScheduleField( { label, value, onChange } ) {
  */
 const withSchedulePanel = createHigherOrderComponent( ( BlockEdit ) => {
 	return ( props ) => {
-		const { attributes, setAttributes } = props;
-		const { hiddenBlocksStart, hiddenBlocksEnd } = attributes;
+		const { setAttributes } = props;
+		const { hiddenBlocksStart, hiddenBlocksEnd } = props.attributes || {};
 		const hasSchedule = !! ( hiddenBlocksStart || hiddenBlocksEnd );
 
 		return (
