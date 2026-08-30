@@ -13,10 +13,12 @@
 	&::after {
 		content: "\f145\00a0" attr(data-hidden-blocks-label);
 		position: absolute;
-		top: 4px;
-		right: 4px;
+		// ブロックの外側（上のブロックとの余白）に逃がす。内側に置くと
+		// 本文1行目の右端に重なって文字が読めなくなるため。
+		top: -20px;
+		right: 0;
 		z-index: 10;
-		max-width: calc(100% - 8px);
+		max-width: 100%;
 		overflow: hidden;
 		padding: 2px 6px;
 		border-radius: 2px;
