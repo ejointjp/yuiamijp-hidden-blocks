@@ -1,5 +1,5 @@
 allowBuilds:
-  '@parcel/watcher': true
-  core-js: true
-  core-js-pure: true
-  unrs-resolver: true
+  core-js: false # postinstall はスポンサー表示のみ
+  core-js-pure: false # core-js と同じくpostinstallはスポンサー表示のみ
+  '@parcel/watcher': true # wp-scripts start のファイル監視
+  unrs-resolver: true # eslint の import 解決
