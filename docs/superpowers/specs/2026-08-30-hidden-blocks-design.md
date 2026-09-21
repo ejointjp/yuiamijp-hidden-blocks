@@ -23,7 +23,10 @@
 
 ```
 hidden-blocks/
-├── hidden-blocks.php   # メイン。render_blockフィルタ＋エディタアセット登録
+├── hidden-blocks.php   # メイン。render_blockフィルタ＋属性のサーバー側登録＋エディタアセット登録
+├── includes/
+│   ├── attributes.php  # 属性のサーバー側登録（純粋関数。スタンドアロンテスト対象）
+│   └── visibility.php  # 表示判定（純粋関数。スタンドアロンテスト対象）
 ├── src/
 │   ├── index.js        # 属性注入＋サイドバーパネル＋エディタ内バッジ
 │   └── editor.scss     # バッジ・薄表示スタイル
@@ -38,6 +41,7 @@ hidden-blocks/
 ## データ設計
 
 - 全ブロック型に属性2つを注入する: `hiddenBlocksStart` / `hiddenBlocksEnd`（type: string、デフォルトなし）
+- 属性はエディタ側（`blocks.registerBlockType`）だけでなく、サーバー側のブロック登録（`register_block_type_args`フィルタ）にも足す。エディタのServerSideRenderが叩く`/wp/v2/block-renderer/<name>`はリクエストの`attributes`をサーバー登録済みのスキーマで`additionalProperties: false`として検証するため、サーバーに未登録の属性が付いているとダイナミックブロック（`core/archives`・`core/rss`等）のプレビューが400で落ちる
 - 値はサイトタイムゾーンのローカル日時文字列`YYYY-MM-DDTHH:mm:ss`（Gutenberg標準DateTimePickerの出力形式）。UTC変換せず保存し、サイトのタイムゾーン変更後も「壁時計時刻」を維持する
 - 属性はブロックのHTMLコメントデリミタに保存される。DB追加テーブルなし、post_content内で完結。ダイナミックブロックでも`render_block`の`$block['attrs']`で読める
 - 未設定ブロックは属性自体を持たない。保存データを汚染せず、プラグイン無効化後もブロックは壊れない

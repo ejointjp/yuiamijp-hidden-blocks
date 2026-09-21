@@ -24,6 +24,7 @@ define( 'HIDDEN_BLOCKS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'HIDDEN_BLOCKS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
 require HIDDEN_BLOCKS_PLUGIN_DIR . 'includes/visibility.php';
+require HIDDEN_BLOCKS_PLUGIN_DIR . 'includes/attributes.php';
 
 /**
  * スケジュール期間外のブロックの出力を空にする。
@@ -52,6 +53,14 @@ function hidden_blocks_filter_render_block( $block_content, $block ) {
 	return $block_content;
 }
 add_filter( 'render_block', 'hidden_blocks_filter_render_block', 10, 2 );
+
+// 属性はエディタ側（src/index.js の blocks.registerBlockType）だけでなく、サーバー側の
+// ブロック登録にも足す。エディタのServerSideRenderが叩く /wp/v2/block-renderer/<name> は
+// リクエストの attributes をサーバー登録済みのスキーマで additionalProperties: false として
+// 検証するため、サーバーに未登録の属性が付いているとダイナミックブロック（core/archives・
+// core/rss 等）のプレビューが400で落ちる。プラグイン読み込み時点でフックしておけば、
+// コアブロックを含む全ブロックの登録（init）に間に合う。
+add_filter( 'register_block_type_args', 'hidden_blocks_add_schedule_attributes' );
 
 /**
  * 現在のリクエストがブロックエディタのプレビュー描画（block-rendererルート）かを判定する。

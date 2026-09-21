@@ -23,6 +23,7 @@
 ## 構成
 
 - `hidden-blocks.php` — エントリ（定数定義・render_blockフィルタ・エディタアセット登録）
+- `includes/attributes.php` — 属性のサーバー側登録の純粋関数（WP非依存。スタンドアロンテスト対象）
 - `includes/visibility.php` — 表示判定の純粋関数（WP非依存。スタンドアロンテスト対象）
 - `src/index.js` — エディタ拡張（属性注入・サイドバーパネル・バッジ）
 - `build/` — wp-scripts の出力。**gitignore 済みで、CI が `pnpm build` で生成する**
