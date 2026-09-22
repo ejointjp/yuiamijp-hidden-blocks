@@ -11,10 +11,12 @@
  * 青い輪が付く）。
  */
 
-// 破線の枠がブロックの外側にはみ出す量（outline-offset 8px ＋ 線1px）。
-$hidden-blocks-overhang: 9px;
+// 破線の枠と内容の間隔（outline-offset）。
+$hidden-blocks-offset: 6px;
+// 枠がブロックの外側にはみ出す量。上の間隔に線の太さ1pxを足した値。
+$hidden-blocks-overhang: $hidden-blocks-offset + 1px;
 // ブロック同士の標準的な間隔。枠の外側にこれだけ残るようにする。
-$hidden-blocks-gap: 24px;
+$hidden-blocks-gap: 16px;
 
 .hidden-blocks-scheduled {
 	position: relative;
@@ -65,7 +67,7 @@ $hidden-blocks-gap: 24px;
 	background-size: 32px 32px;
 	background-repeat: no-repeat;
 	outline: 1px dashed var(--wp-admin-theme-color, #3858e9);
-	outline-offset: 8px;
+	outline-offset: $hidden-blocks-offset;
 	border-radius: 4px;
 	padding: 6px 12px;
 	color: var(--wp-admin-theme-color, #3858e9);
