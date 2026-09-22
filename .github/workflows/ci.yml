@@ -14,6 +14,9 @@ concurrency:
 jobs:
   lint-and-test:
     name: Lint and test
+    # ubuntu-latest は 2026-10-19 から 11-19 にかけて Ubuntu 26.04 へ移行する
+    # （actions/runner-images#14748）。2026-09-22 に ubuntu-26.04 で全ステップの
+    # 成功を確認済みなので、ピン留めせず latest に追従させる。
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
