@@ -11,16 +11,32 @@
  * 青い輪が付く）。
  */
 
+// 破線の枠がブロックの外側にはみ出す量（outline-offset 8px ＋ 線1px）。
+$hidden-blocks-overhang: 9px;
+// ブロック同士の標準的な間隔。枠の外側にこれだけ残るようにする。
+$hidden-blocks-gap: 24px;
+
 .hidden-blocks-scheduled {
 	position: relative;
 
-	// 枠は outline-offset でブロックの外側に描くため、その分の余白を確保する。
-	// 確保しないと、直前のブロックやコンテナの上端に枠が重なる。
+	// 枠は上下左右に $hidden-blocks-overhang だけはみ出すので、その分を
+	// 間隔に上乗せする。枠を輪郭とみなしたときの外側の余白が、枠のない
+	// ブロック同士の間隔と揃う。上だけ 16px 確保していた頃は、スケジュール済みの
+	// ブロックが隣り合うと枠同士が2px食い込んでいた（16px - 9px - 9px）。
 	// グループやカラムの先頭ブロックには、theme.json由来の
 	// `:root :where(.is-layout-flow) > :first-child { margin-block-start: 0 }`
 	// が当たる。詳細度が同じ(0,2,0)で後に読まれるため、クラスを重ねても勝てない。
 	// テーマによって強さの変わる相手なので !important で確保する。
-	margin-top: 16px !important;
+	margin-block: $hidden-blocks-gap + $hidden-blocks-overhang !important;
+}
+
+/*
+ * スケジュール済みのブロックが隣り合うとき。上下のマージンは相殺されて
+ * 片方の値しか残らないため、上の枠と下の枠ではみ出す分を二重に確保する。
+ * 確保しないと、枠と枠の間隔だけが他より狭くなる。
+ */
+.hidden-blocks-scheduled + .hidden-blocks-scheduled {
+	margin-block-start: $hidden-blocks-gap + $hidden-blocks-overhang * 2 !important;
 }
 
 /*
