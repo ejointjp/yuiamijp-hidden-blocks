@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-30T14:00:39+00:00\n"
+"POT-Creation-Date: 2026-09-22T03:23:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: hidden-blocks\n"
@@ -50,12 +50,6 @@ msgstr ""
 #: build/index.js
 #, js-format
 msgid "Until %s"
-msgstr ""
-
-#. translators: %s: the schedule, already formatted.
-#: build/index.js
-#, js-format
-msgid "Hidden now: %s"
 msgstr ""
 
 #: build/index.js

@@ -20,7 +20,7 @@ Built to stay simple:
 * Two fields per block: "Show from" and "Show until". That's it.
 * Works with every block — core, third-party, and nested blocks.
 * Output is removed server-side, so hidden content never leaks into HTML, feeds, or search engines.
-* Scheduled blocks are badged in the editor with the dates you set, so you can read the schedule without opening the sidebar. Blocks that are currently hidden on the front end are dimmed and labelled "Hidden now".
+* Scheduled blocks are badged in the editor with the dates you set, so you can read the schedule without opening the sidebar. Blocks that are currently hidden on the front end are dimmed and framed with a dashed outline and a hidden icon.
 * Times follow your site's timezone setting.
 * No settings, no database tables. Nothing is left behind on uninstall.
 

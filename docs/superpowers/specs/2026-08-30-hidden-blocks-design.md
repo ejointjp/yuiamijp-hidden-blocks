@@ -56,8 +56,8 @@ hidden-blocks/
   - 開始≧終了の場合はパネル内に警告文を表示する（保存は妨げない）
   - インスペクター内に置いたDateTimePickerは、コアの`.block-editor-block-inspector .components-base-control:where(:not(:last-child))`への`margin-bottom: 16px`で内部の時・日の入力欄だけが下に余白を持ち、横並びの高さが崩れる。`editor.scss`でピッカー内の`.components-base-control`の`margin-bottom`を0にして打ち消す
 - `editor.BlockListBlock`: スケジュール設定済みブロックにCSSクラスを付与
-  - 設定あり: ブロック右上に時計アイコンバッジ（`::after`＋dashicons）
-  - 現在日時が期間外: `opacity: 0.5`＋バッジ色変更。「今フロントに出ていない」ことが編集中に一目でわかる
+  - 設定あり: ブロック右上に時計アイコンバッジ（`::before`＋dashicons。`::after` はコアが選択枠に使うため使わない）
+  - 現在日時が期間外: コンテンツの上に白60%の膜と破線の枠と右上の目隠しアイコン（白い円の上）を `::before` 1つで重ねる。バッジは出さない。「今フロントに出ていない」ことが編集中に一目でわかる
 - 対象外ブロックはなし（全ブロック対応）。再利用ブロック（`core/block`）は中身側で設定する運用（ラッパー自体にも設定可、両方効く）
 
 ## フロント判定

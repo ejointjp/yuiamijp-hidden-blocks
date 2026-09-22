@@ -116,43 +116,32 @@ function formatScheduleDate( parsed ) {
 /**
  * バッジに出す文言を組み立てる。
  *
- * @param {?Date}   start     表示開始日時（無効ならnull）。
- * @param {?Date}   end       表示終了日時（無効ならnull）。
- * @param {boolean} hiddenNow 現在フロントで非表示ならtrue。
+ * @param {?Date} start 表示開始日時（無効ならnull）。
+ * @param {?Date} end   表示終了日時（無効ならnull）。
  * @return {string} バッジの文言。
  */
-function buildScheduleLabel( start, end, hiddenNow ) {
-	let label;
-
+function buildScheduleLabel( start, end ) {
 	if ( start && end ) {
-		label = sprintf(
+		return sprintf(
 			/* translators: 1: start date and time. 2: end date and time. */
 			__( '%1$s → %2$s', 'hidden-blocks' ),
 			formatScheduleDate( start ),
 			formatScheduleDate( end )
 		);
-	} else if ( start ) {
-		label = sprintf(
+	}
+
+	if ( start ) {
+		return sprintf(
 			/* translators: %s: start date and time. */
 			__( 'From %s', 'hidden-blocks' ),
 			formatScheduleDate( start )
 		);
-	} else {
-		label = sprintf(
-			/* translators: %s: end date and time. */
-			__( 'Until %s', 'hidden-blocks' ),
-			formatScheduleDate( end )
-		);
-	}
-
-	if ( ! hiddenNow ) {
-		return label;
 	}
 
 	return sprintf(
-		/* translators: %s: the schedule, already formatted. */
-		__( 'Hidden now: %s', 'hidden-blocks' ),
-		label
+		/* translators: %s: end date and time. */
+		__( 'Until %s', 'hidden-blocks' ),
+		formatScheduleDate( end )
 	);
 }
 
@@ -325,7 +314,8 @@ addFilter(
  * スケジュール設定済みブロックにエディタ内で目印を付けるHOC。
  *
  * - hidden-blocks-scheduled: 設定あり（時計アイコン＋設定日時のバッジ）
- * - hidden-blocks-hidden-now: 現在が期間外（薄表示＋バッジを非表示アイコンに）
+ * - hidden-blocks-hidden-now: 現在が期間外（薄表示＋破線の枠＋右上に
+ *   目隠しアイコン。バッジは出さない）
  * - data-hidden-blocks-label: バッジに描く文言（CSSがattr()で読む）
  */
 const withScheduleIndicator = createHigherOrderComponent(
@@ -367,8 +357,7 @@ const withScheduleIndicator = createHigherOrderComponent(
 						...props.wrapperProps,
 						'data-hidden-blocks-label': buildScheduleLabel(
 							start,
-							end,
-							hiddenNow
+							end
 						),
 					} }
 				/>
