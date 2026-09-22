@@ -35,7 +35,15 @@ Built to stay simple:
 
 = A block did not appear or disappear at the scheduled time =
 
-If you use a page cache (a caching plugin or server-side cache), the change appears when the cached page expires. Shorten the cache lifetime or purge the cache after the scheduled time.
+If you use a page cache (a caching plugin, a host-level cache, or a CDN), visitors keep getting the cached copy until it expires. A block can stay visible after its end time, and stay missing after its start time.
+
+Shorten the cache lifetime, or purge the cache at the scheduled time. A cache often sits outside WordPress, so this plugin cannot clear it for you.
+
+= Can I rely on this to take something down at an exact time? =
+
+No. Read the schedule as "around then", not "at that second". On a cached site the change lands whenever the cache expires, which can be hours later.
+
+Don't use it for anything that has to be gone on time: a price, a discount that has ended, a legal notice, terms of sale, or any deadline you are accountable for. Edit or unpublish that content instead.
 
 = Does hiding a block delete its content? =
 
