@@ -43,6 +43,24 @@ jobs:
       - name: Build
         run: pnpm run build
 
+      # プラグインヘッダで Requires PHP: 7.4 を宣言しているので、最低バージョンでも
+      # 構文が通り、判定ロジックが同じ結果を返すことを確かめる。
+      # DateTimeImmutable::getLastErrors() の戻り値のように 8.2 で変わった挙動が
+      # あるため、構文だけでなくスタンドアロンテストまで走らせる。
+      - name: Setup PHP (minimum supported)
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          coverage: none
+
+      - name: Syntax check and test (PHP 7.4)
+        run: |
+          find . -path ./node_modules -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l
+          for f in tests/test-*.php; do
+            [ -e "$f" ] || continue
+            php "$f" || exit 1
+          done
+
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
