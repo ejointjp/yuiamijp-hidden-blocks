@@ -10,6 +10,11 @@
 
 // phpcs:ignoreFile -- テスト補助ファイルのためWPCSの対象外とする。
 
+// includes/ の各ファイルは直アクセス防止に `! defined( 'ABSPATH' )` で exit する。
+// Plugin Check はこの単純な形しか防御と認めない（条件をANDで繋ぐと
+// missing_direct_file_access_protection のERRORになる）ため、テスト用の定数を
+// 条件に足すのではなく、ここでABSPATHを定義して読み込めるようにする。
+define( 'ABSPATH', dirname( __DIR__ ) . '/' );
 define( 'HIDDEN_BLOCKS_TEST_PLUGIN_DIR', dirname( __DIR__ ) . '/' );
 
 $GLOBALS['hb_test_failures'] = 0;

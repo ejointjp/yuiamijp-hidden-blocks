@@ -9,7 +9,7 @@
  * @package Hidden_Blocks
  */
 
-if ( ! defined( 'ABSPATH' ) && ! defined( 'HIDDEN_BLOCKS_TEST_PLUGIN_DIR' ) ) {
+if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
