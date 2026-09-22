@@ -28,8 +28,8 @@ hidden-blocks/
 │   ├── attributes.php  # 属性のサーバー側登録（純粋関数。スタンドアロンテスト対象）
 │   └── visibility.php  # 表示判定（純粋関数。スタンドアロンテスト対象）
 ├── src/
-│   ├── index.js        # 属性注入＋サイドバーパネル＋エディタ内バッジ
-│   └── editor.scss     # バッジ・薄表示スタイル
+│   ├── index.js        # 属性注入＋サイドバーパネル＋ツールバーボタン＋エディタ内の目印
+│   └── editor.scss     # 目印（枠・アイコン・薄表示）のスタイル
 ├── build/              # wp-scripts build出力
 ├── readme.txt
 └── languages/          # .pot
@@ -51,13 +51,15 @@ hidden-blocks/
 `src/index.js`で以下のフィルタを使う。
 
 - `blocks.registerBlockType`: 全ブロックに属性2つを追加
-- `editor.BlockEdit`（HOC）: InspectorControlsに「表示スケジュール」パネルを追加。デフォルトで閉じる
+- `editor.BlockEdit`（HOC）: InspectorControlsに「表示スケジュール」パネルを追加。スケジュール未設定なら閉じた状態で出す
   - パネル中身は「表示開始」「表示終了」のDateTimePicker各1。未設定時は「設定」ボタンでピッカー展開、設定済みは日時表示＋クリアボタン
   - 開始≧終了の場合はパネル内に警告文を表示する（保存は妨げない）
+  - スケジュール設定済みのブロックには、同じ入力欄一式をドロップダウンで開くボタンをブロックツールバーにも出す。ツールバーからサイドバーのパネルを開く形にしないのは、WP 7.x のインスペクタが「コンテンツ」タブを持つブロック（画像など）でそちらを先に開くため。タブを切り替えるアクション（`requestInspectorTab`）は非公開APIでプラグインからは使えない
   - インスペクター内に置いたDateTimePickerは、コアの`.block-editor-block-inspector .components-base-control:where(:not(:last-child))`への`margin-bottom: 16px`で内部の時・日の入力欄だけが下に余白を持ち、横並びの高さが崩れる。`editor.scss`でピッカー内の`.components-base-control`の`margin-bottom`を0にして打ち消す
 - `editor.BlockListBlock`: スケジュール設定済みブロックにCSSクラスを付与
-  - 設定あり: ブロック右上に時計アイコンバッジ（`::before`＋dashicons。`::after` はコアが選択枠に使うため使わない）
-  - 現在日時が期間外: コンテンツの上に白60%の膜と破線の枠と右上の目隠しアイコン（白い円の上）を `::before` 1つで重ねる。バッジは出さない。「今フロントに出ていない」ことが編集中に一目でわかる
+  - 設定あり: 破線の枠（管理画面テーマ色）でコンテンツを囲い、右上に時計アイコンを重ねる（`::before`＋dashicons。`::after` はコアが選択枠に使うため使わない）
+  - 現在日時が期間外: 同じ`::before`を、白60%の膜・グレーの破線の枠・右上の目隠しアイコン（白い円の上）に差し替える。「今フロントに出ていない」ことが編集中に一目でわかる
+  - 日時そのものはエディタ内に出さない。値はサイドバーのパネルかツールバーのドロップダウンで読む（経緯は`2026-08-30-editor-schedule-badge-design.md`）
 - 対象外ブロックはなし（全ブロック対応）。再利用ブロック（`core/block`）は中身側で設定する運用（ラッパー自体にも設定可、両方効く）
 
 ## フロント判定
@@ -84,7 +86,8 @@ endあり   かつ now ≧ end   → return ''
 
 ## テスト
 
-- PHPUnit（`wp-env`＋`@wordpress/env`）で判定ロジックのユニットテスト: 開始前・期間中・終了後・境界値・不正文字列・属性なし
+- 判定ロジックのユニットテスト: 開始前・期間中・終了後・境界値・不正文字列・属性なし
+- テストはスタンドアロン（`tests/test-*.php`を`php`で直接実行）。PHPUnit・wp-env・composerは使わない。`includes/`をWP非依存の純粋関数だけに保っているため、素のPHPで読み込める。テスト側は`tests/bootstrap.php`で`ABSPATH`を定義して直アクセス防止のガードを通す
 - E2Eはv1では書かない。エディタUIはwpdocker実サイトで手動確認する
 
 ## lint / CI / 配布
