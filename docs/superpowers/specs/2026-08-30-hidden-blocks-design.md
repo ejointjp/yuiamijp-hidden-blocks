@@ -54,6 +54,7 @@ hidden-blocks/
 - `editor.BlockEdit`（HOC）: InspectorControlsに「表示スケジュール」パネルを追加。デフォルトで閉じる
   - パネル中身は「表示開始」「表示終了」のDateTimePicker各1。未設定時は「設定」ボタンでピッカー展開、設定済みは日時表示＋クリアボタン
   - 開始≧終了の場合はパネル内に警告文を表示する（保存は妨げない）
+  - インスペクター内に置いたDateTimePickerは、コアの`.block-editor-block-inspector .components-base-control:where(:not(:last-child))`への`margin-bottom: 16px`で内部の時・日の入力欄だけが下に余白を持ち、横並びの高さが崩れる。`editor.scss`でピッカー内の`.components-base-control`の`margin-bottom`を0にして打ち消す
 - `editor.BlockListBlock`: スケジュール設定済みブロックにCSSクラスを付与
   - 設定あり: ブロック右上に時計アイコンバッジ（`::after`＋dashicons）
   - 現在日時が期間外: `opacity: 0.5`＋バッジ色変更。「今フロントに出ていない」ことが編集中に一目でわかる

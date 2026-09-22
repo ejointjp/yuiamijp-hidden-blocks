@@ -52,3 +52,19 @@
 		background: #757575;
 	}
 }
+
+/*
+ * サイドバーの日時ピッカーの崩れ対策。
+ * コアの block-editor/style.css が
+ * `.block-editor-block-inspector .components-base-control` の
+ * `:where(:not(:last-child))` に付ける `margin-bottom: 16px` が、
+ * DateTimePicker 内部で横並びになる
+ * 時・分・日・年の NumberControl（= .components-base-control）のうち、
+ * 最後の子でないもの（時・日）にだけ付く。横並びの高さが揃わず、
+ * 時刻の「:」の枠線が下にはみ出す。コア自身は DateTimePicker を
+ * ポップオーバーでしか使わないため顕在化しない。
+ * ピッカー内部の余白は Fieldset 側が持っているので、ここでは 0 にしてよい。
+ */
+.hidden-blocks-field .components-datetime .components-base-control {
+	margin-bottom: 0;
+}
