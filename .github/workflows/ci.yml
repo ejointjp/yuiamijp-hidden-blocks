@@ -91,3 +91,40 @@ jobs:
 
       - name: Lint PHP
         run: phpcs
+
+  plugin-check:
+    name: Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build
+        run: pnpm run build
+
+      # 開発ディレクトリを直接検査すると、開発用ファイル（.gitignore・
+      # .phpcs.xml.dist 等）が hidden_files などの ERROR として出る。これらは
+      # .distignore で配布物から除かれるためコードの不具合ではない。実際の
+      # 配布物と同じ中身のコピーを作ってから検査する。除外リストは .distignore
+      # を唯一の正とし、ここには列挙しない。
+      # コピー先のディレクトリ名はスラッグに揃える（アクションが basename を
+      # スラッグとして使うため。ずれると TextDomainMismatch が大量に出る）。
+      - name: Prepare distribution copy
+        run: |
+          mkdir -p ../dist/hidden-blocks
+          rsync -a --exclude-from=.distignore ./ ../dist/hidden-blocks/
+
+      - name: Run Plugin Check
+        uses: WordPress/plugin-check-action@v1
+        with:
+          build-dir: ../dist/hidden-blocks
