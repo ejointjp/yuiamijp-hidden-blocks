@@ -9,17 +9,19 @@
  * WordPress dependencies
  */
 import { addFilter } from '@wordpress/hooks';
-import { InspectorControls } from '@wordpress/block-editor';
+import { BlockControls, InspectorControls } from '@wordpress/block-editor';
 import {
 	BaseControl,
 	Button,
 	DateTimePicker,
+	Dropdown,
 	Notice,
 	PanelBody,
+	ToolbarButton,
 } from '@wordpress/components';
 import { createHigherOrderComponent, useInstanceId } from '@wordpress/compose';
-import { date as formatDate, dateI18n, getSettings } from '@wordpress/date';
-import { __, sprintf } from '@wordpress/i18n';
+import { date as formatDate, getSettings } from '@wordpress/date';
+import { __ } from '@wordpress/i18n';
 
 import './editor.scss';
 
@@ -35,113 +37,41 @@ const DATE_FORMAT = 'Y-m-d\\TH:i:s';
 const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})$/;
 
 /**
- * 属性の日時文字列を Date に変換する。
+ * 属性の日時文字列が形式・実在の両方を満たすかを判定する。
  *
- * 形式外・実在しない日時は null を返す。呼び出し側はその条件を無視する
+ * 形式外・実在しない日時は false を返す。呼び出し側はその条件を無視する
  * （PHP側の hidden_blocks_parse_datetime() と同じフェイルオープン）。
  *
- * 返す Date はブラウザのローカル時刻として組み立てたもの。属性値は
- * サイトタイムゾーンの壁時計時刻なので、絶対時刻としては正しくない。
- * 表示専用（formatScheduleDate）に使い、期間の判定には使わない。
- *
  * @param {?string} value 属性値。
- * @return {Date|null} 変換結果。形式外はnull。
+ * @return {boolean} 妥当な日時ならtrue。
  */
-function parseAttributeDate( value ) {
+function isValidDateValue( value ) {
 	if ( typeof value !== 'string' ) {
-		return null;
+		return false;
 	}
 
 	const matched = DATE_PATTERN.exec( value );
 	if ( ! matched ) {
-		return null;
+		return false;
 	}
 
 	const [ , year, month, day, hour, minute, second ] = matched.map( Number );
+	// 組み立てるのはブラウザのローカル時刻。属性値はサイトタイムゾーンの
+	// 壁時計時刻なので絶対時刻としては正しくないが、ここでは日付が実在するかを
+	// 見るだけなので影響しない。
 	const parsed = new Date( year, month - 1, day, hour, minute, second );
 
 	// 実在しない日付（2026-02-30 等）や範囲外の値はロールオーバーして別の日時に
 	// なるため、日付は組み立て後の値と突き合わせ、時刻は範囲で弾く。時刻を
 	// 突き合わせないのは、夏時間で存在しない時刻（例: 02:30）をPHP側が
 	// ロールオーバー後の時刻として受理するため。判定を食い違わせない。
-	if (
-		hour > 23 ||
-		minute > 59 ||
-		second > 59 ||
-		parsed.getFullYear() !== year ||
-		parsed.getMonth() !== month - 1 ||
-		parsed.getDate() !== day
-	) {
-		return null;
-	}
-
-	return parsed;
-}
-
-/**
- * Date のUTCオフセットを "+09:00" 形式で返す。
- *
- * @param {Date} parsed 対象の日時。
- * @return {string} UTCオフセット。
- */
-function utcOffsetString( parsed ) {
-	const offset = -parsed.getTimezoneOffset();
-	const sign = offset < 0 ? '-' : '+';
-	const absolute = Math.abs( offset );
-	const hours = String( Math.floor( absolute / 60 ) ).padStart( 2, '0' );
-	const minutes = String( absolute % 60 ).padStart( 2, '0' );
-	return `${ sign }${ hours }:${ minutes }`;
-}
-
-/**
- * 属性の日時をサイト設定の日付・時刻書式で整形する。
- *
- * dateI18n はタイムゾーンを省略するとサイトのタイムゾーンへ変換してしまう。
- * parseAttributeDate が返す Date はブラウザのローカル時刻として組み立てた
- * 壁時計時刻なので、ブラウザとサイトのタイムゾーンが違う環境では変換の分だけ
- * ずれる。ブラウザ自身のオフセットを渡して変換を起こさせない。
- *
- * @param {Date} parsed 整形する日時。
- * @return {string} 表示用の日時文字列。
- */
-function formatScheduleDate( parsed ) {
-	const { formats } = getSettings();
-	return dateI18n(
-		formats.date + ' ' + formats.time,
-		parsed,
-		utcOffsetString( parsed )
-	);
-}
-
-/**
- * バッジに出す文言を組み立てる。
- *
- * @param {?Date} start 表示開始日時（無効ならnull）。
- * @param {?Date} end   表示終了日時（無効ならnull）。
- * @return {string} バッジの文言。
- */
-function buildScheduleLabel( start, end ) {
-	if ( start && end ) {
-		return sprintf(
-			/* translators: 1: start date and time. 2: end date and time. */
-			__( '%1$s → %2$s', 'hidden-blocks' ),
-			formatScheduleDate( start ),
-			formatScheduleDate( end )
-		);
-	}
-
-	if ( start ) {
-		return sprintf(
-			/* translators: %s: start date and time. */
-			__( 'From %s', 'hidden-blocks' ),
-			formatScheduleDate( start )
-		);
-	}
-
-	return sprintf(
-		/* translators: %s: end date and time. */
-		__( 'Until %s', 'hidden-blocks' ),
-		formatScheduleDate( end )
+	return (
+		hour <= 23 &&
+		minute <= 59 &&
+		second <= 59 &&
+		parsed.getFullYear() === year &&
+		parsed.getMonth() === month - 1 &&
+		parsed.getDate() === day
 	);
 }
 
@@ -165,14 +95,17 @@ function is12HourTime() {
 /**
  * 現在（サイトタイムゾーン）がスケジュール期間外かを判定する。
  *
- * 同一形式のゼロ埋め文字列同士なので、辞書順比較が時系列比較になる。
- * 呼び出し側で形式を検証済みの値だけを渡すこと（形式外はundefinedにする）。
+ * 形式外の値はその条件を無視する（PHP側のフェイルオープンと同じ）。
+ * 検証を通った値は同一形式のゼロ埋め文字列なので、辞書順比較が
+ * 時系列比較になる。
  *
- * @param {?string} start 表示開始日時。
- * @param {?string} end   表示終了日時。
+ * @param {?string} startValue 表示開始日時の属性値。
+ * @param {?string} endValue   表示終了日時の属性値。
  * @return {boolean} 期間外（フロントで非表示）ならtrue。
  */
-function isHiddenNow( start, end ) {
+function isHiddenNow( startValue, endValue ) {
+	const start = isValidDateValue( startValue ) ? startValue : undefined;
+	const end = isValidDateValue( endValue ) ? endValue : undefined;
 	const now = formatDate( DATE_FORMAT, new Date(), undefined );
 	return ( !! start && now < start ) || ( !! end && now >= end );
 }
@@ -255,49 +188,113 @@ function ScheduleField( { label, value, onChange } ) {
 }
 
 /**
- * ブロックのサイドバーに「Visibility schedule」パネルを追加するHOC。
+ * スケジュールの入力欄一式（開始・終了の2欄と、開始が終了以降のときの警告）。
+ *
+ * サイドバーのパネルとツールバーのドロップダウンの両方で使う。
+ *
+ * @param {Object}   props                   コンポーネントprops。
+ * @param {?string}  props.hiddenBlocksStart 表示開始日時の属性値。
+ * @param {?string}  props.hiddenBlocksEnd   表示終了日時の属性値。
+ * @param {Function} props.setAttributes     属性更新コールバック。
+ * @return {Element} 入力欄一式。
+ */
+function ScheduleFields( {
+	hiddenBlocksStart,
+	hiddenBlocksEnd,
+	setAttributes,
+} ) {
+	return (
+		<>
+			<ScheduleField
+				label={ __( 'Show from', 'hidden-blocks' ) }
+				value={ hiddenBlocksStart }
+				onChange={ ( next ) =>
+					setAttributes( { hiddenBlocksStart: next } )
+				}
+			/>
+			<ScheduleField
+				label={ __( 'Show until', 'hidden-blocks' ) }
+				value={ hiddenBlocksEnd }
+				onChange={ ( next ) =>
+					setAttributes( { hiddenBlocksEnd: next } )
+				}
+			/>
+			{ !! hiddenBlocksStart &&
+				!! hiddenBlocksEnd &&
+				hiddenBlocksStart >= hiddenBlocksEnd && (
+					<Notice status="warning" isDismissible={ false }>
+						{ __(
+							'The start is at or after the end, so this block is never shown.',
+							'hidden-blocks'
+						) }
+					</Notice>
+				) }
+		</>
+	);
+}
+
+/**
+ * ブロックのサイドバーに「Visibility schedule」パネルを追加し、スケジュール
+ * 設定済みのブロックのツールバーに同じ入力欄をドロップダウンで開くボタンを
+ * 足すHOC。
+ *
+ * ツールバーからサイドバーのパネルを開く形にしていないのは、WP 7.x の
+ * インスペクタが「コンテンツ」タブを持つブロック（画像など）でそちらを先に
+ * 開くため。タブを切り替えるアクション（requestInspectorTab）は非公開APIで、
+ * プラグインからは使えない。
  */
 const withSchedulePanel = createHigherOrderComponent( ( BlockEdit ) => {
 	return ( props ) => {
 		const { setAttributes } = props;
 		const { hiddenBlocksStart, hiddenBlocksEnd } = props.attributes || {};
 		const hasSchedule = !! ( hiddenBlocksStart || hiddenBlocksEnd );
+		const fields = (
+			<ScheduleFields
+				hiddenBlocksStart={ hiddenBlocksStart }
+				hiddenBlocksEnd={ hiddenBlocksEnd }
+				setAttributes={ setAttributes }
+			/>
+		);
 
 		return (
 			<>
 				<BlockEdit { ...props } />
+				{ hasSchedule && (
+					<BlockControls group="block">
+						<Dropdown
+							contentClassName="hidden-blocks-dropdown"
+							popoverProps={ { placement: 'bottom-start' } }
+							renderToggle={ ( { isOpen, onToggle } ) => (
+								<ToolbarButton
+									// ブロック右上の目印（非表示中は目隠し、
+									// 表示中は時計）と同じアイコンを出す。
+									icon={
+										isHiddenNow(
+											hiddenBlocksStart,
+											hiddenBlocksEnd
+										)
+											? 'hidden'
+											: 'clock'
+									}
+									label={ __(
+										'Visibility schedule',
+										'hidden-blocks'
+									) }
+									onClick={ onToggle }
+									aria-expanded={ isOpen }
+									aria-haspopup="true"
+								/>
+							) }
+							renderContent={ () => fields }
+						/>
+					</BlockControls>
+				) }
 				<InspectorControls>
 					<PanelBody
 						title={ __( 'Visibility schedule', 'hidden-blocks' ) }
 						initialOpen={ hasSchedule }
 					>
-						<ScheduleField
-							label={ __( 'Show from', 'hidden-blocks' ) }
-							value={ hiddenBlocksStart }
-							onChange={ ( next ) =>
-								setAttributes( { hiddenBlocksStart: next } )
-							}
-						/>
-						<ScheduleField
-							label={ __( 'Show until', 'hidden-blocks' ) }
-							value={ hiddenBlocksEnd }
-							onChange={ ( next ) =>
-								setAttributes( { hiddenBlocksEnd: next } )
-							}
-						/>
-						{ !! hiddenBlocksStart &&
-							!! hiddenBlocksEnd &&
-							hiddenBlocksStart >= hiddenBlocksEnd && (
-								<Notice
-									status="warning"
-									isDismissible={ false }
-								>
-									{ __(
-										'The start is at or after the end, so this block is never shown.',
-										'hidden-blocks'
-									) }
-								</Notice>
-							) }
+						{ fields }
 					</PanelBody>
 				</InspectorControls>
 			</>
@@ -313,10 +310,9 @@ addFilter(
 /**
  * スケジュール設定済みブロックにエディタ内で目印を付けるHOC。
  *
- * - hidden-blocks-scheduled: 設定あり（時計アイコン＋設定日時のバッジ）
- * - hidden-blocks-hidden-now: 現在が期間外（薄表示＋破線の枠＋右上に
- *   目隠しアイコン。バッジは出さない）
- * - data-hidden-blocks-label: バッジに描く文言（CSSがattr()で読む）
+ * - hidden-blocks-scheduled: 設定あり（破線の枠＋右上に時計アイコン）
+ * - hidden-blocks-hidden-now: 現在が期間外（上に加えて薄表示にし、枠を
+ *   グレー・アイコンを目隠しに差し替える）
  */
 const withScheduleIndicator = createHigherOrderComponent(
 	( BlockListBlock ) => {
@@ -325,26 +321,21 @@ const withScheduleIndicator = createHigherOrderComponent(
 				props.attributes || {};
 
 			// 形式外の値はその条件を無視する（PHP側のフェイルオープンと同じ）。
-			const start = parseAttributeDate( hiddenBlocksStart );
-			const end = parseAttributeDate( hiddenBlocksEnd );
-
-			if ( ! start && ! end ) {
+			if (
+				! isValidDateValue( hiddenBlocksStart ) &&
+				! isValidDateValue( hiddenBlocksEnd )
+			) {
 				return <BlockListBlock { ...props } />;
 			}
 
-			// 判定は属性の文字列同士で行う（同一形式のゼロ埋め文字列なので
-			// 辞書順比較が時系列比較になる）。Date は表示にだけ使う。
-			const hiddenNow = isHiddenNow(
-				start ? hiddenBlocksStart : undefined,
-				end ? hiddenBlocksEnd : undefined
-			);
-
 			const className =
 				'hidden-blocks-scheduled' +
-				( hiddenNow ? ' hidden-blocks-hidden-now' : '' );
+				( isHiddenNow( hiddenBlocksStart, hiddenBlocksEnd )
+					? ' hidden-blocks-hidden-now'
+					: '' );
 
-			// 他プラグインが同じeditor.BlockListBlockフィルタで付けたクラスや
-			// wrapperPropsを消さないよう、上書きせず連結・展開する。
+			// 他プラグインが同じeditor.BlockListBlockフィルタで付けたクラスを
+			// 消さないよう、上書きせず連結する。
 			return (
 				<BlockListBlock
 					{ ...props }
@@ -353,13 +344,6 @@ const withScheduleIndicator = createHigherOrderComponent(
 							? props.className + ' ' + className
 							: className
 					}
-					wrapperProps={ {
-						...props.wrapperProps,
-						'data-hidden-blocks-label': buildScheduleLabel(
-							start,
-							end
-						),
-					} }
 				/>
 			);
 		};

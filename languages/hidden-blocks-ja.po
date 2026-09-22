@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Hidden Blocks 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hidden-blocks\n"
-"POT-Creation-Date: 2026-09-22T03:23:15+00:00\n"
+"POT-Creation-Date: 2026-09-22T04:34:56+00:00\n"
 "PO-Revision-Date: 2026-08-30T10:11:14+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -40,21 +40,6 @@ msgstr ""
 msgid "Takashi Fujisaki"
 msgstr "Takashi Fujisaki"
 
-#. translators: 1: start date and time. 2: end date and time.
-#: build/index.js
-msgid "%1$s → %2$s"
-msgstr "%1$s → %2$s"
-
-#. translators: %s: start date and time.
-#: build/index.js
-msgid "From %s"
-msgstr "%sから"
-
-#. translators: %s: end date and time.
-#: build/index.js
-msgid "Until %s"
-msgstr "%sまで"
-
 #: build/index.js
 msgid "Clear"
 msgstr "クリア"
@@ -62,10 +47,6 @@ msgstr "クリア"
 #: build/index.js
 msgid "Set date and time"
 msgstr "日時を設定"
-
-#: build/index.js
-msgid "Visibility schedule"
-msgstr "表示スケジュール"
 
 #: build/index.js
 msgid "Show from"
@@ -78,3 +59,7 @@ msgstr "表示終了"
 #: build/index.js
 msgid "The start is at or after the end, so this block is never shown."
 msgstr "開始が終了以降のため、このブロックは表示されません。"
+
+#: build/index.js
+msgid "Visibility schedule"
+msgstr "表示スケジュール"

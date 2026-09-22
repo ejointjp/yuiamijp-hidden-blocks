@@ -20,7 +20,8 @@ Built to stay simple:
 * Two fields per block: "Show from" and "Show until". That's it.
 * Works with every block — core, third-party, and nested blocks.
 * Output is removed server-side, so hidden content never leaks into HTML, feeds, or search engines.
-* Scheduled blocks are badged in the editor with the dates you set, so you can read the schedule without opening the sidebar. Blocks that are currently hidden on the front end are dimmed and framed with a dashed outline and a hidden icon.
+* Scheduled blocks are marked in the editor with a dashed outline and a clock icon. Blocks that are currently hidden on the front end are dimmed instead, with a grey outline and a hidden icon.
+* A button in the block toolbar opens the schedule, so it is always one click away.
 * Times follow your site's timezone setting.
 * No settings, no database tables. Nothing is left behind on uninstall.
 
@@ -51,7 +52,7 @@ The site timezone from Settings → General.
 == Screenshots ==
 
 1. The "Visibility schedule" panel in the block sidebar.
-2. Scheduled blocks show their dates on a badge in the editor.
+2. Scheduled blocks in the editor: a clock icon while visible, a hidden icon while hidden.
 
 == Changelog ==
 

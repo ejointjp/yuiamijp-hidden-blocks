@@ -1,9 +1,7 @@
 /*
  * エディタ内の目印。
  * アイコンはdashiconsフォントで描く（エディタ画面では読み込み済み。
- * enqueue側でも依存に指定している）。dashiconsは私用領域のアイコングリフしか
- * 持たないため、続く日時テキストは次のフォントにフォールバックして描かれる。
- * 日時の文言はJS側がdata-hidden-blocks-label属性に入れる。
+ * enqueue側でも依存に指定している）。
  *
  * 目印はすべて ::before で描く。::after は使わない。コアの block-editor が
  * ブロックの選択枠・フォーカス枠・複数選択の枠を ::after で描いており
@@ -16,75 +14,79 @@
 .hidden-blocks-scheduled {
 	position: relative;
 
-	// バッジをブロックの外側に出しているため、その分の余白を確保する。
-	// 確保しないと、直前のブロックやコンテナの上端にバッジが重なる。
+	// 枠は outline-offset でブロックの外側に描くため、その分の余白を確保する。
+	// 確保しないと、直前のブロックやコンテナの上端に枠が重なる。
 	// グループやカラムの先頭ブロックには、theme.json由来の
 	// `:root :where(.is-layout-flow) > :first-child { margin-block-start: 0 }`
 	// が当たる。詳細度が同じ(0,2,0)で後に読まれるため、クラスを重ねても勝てない。
 	// テーマによって強さの変わる相手なので !important で確保する。
-	margin-top: 28px !important;
-
-	// 時計アイコン＋設定日時のバッジ。現在フロントに出ているブロックだけに出す
-	// （非表示中は ::before を下の枠とアイコンに使う）。
-	&:not(.hidden-blocks-hidden-now)::before {
-		content: "\f145\00a0" attr(data-hidden-blocks-label);
-		position: absolute;
-		// ブロックの外側（上のブロックとの余白）に逃がす。内側に置くと
-		// 本文1行目の右端に重なって文字が読めなくなるため。
-		// bottom基準にして、フォントサイズが変わっても位置がずれないようにする。
-		bottom: 100%;
-		right: 0;
-		margin-bottom: 2px;
-		z-index: 10;
-		max-width: 100%;
-		overflow: hidden;
-		padding: 2px 6px;
-		border-radius: 2px;
-		background: var(--wp-admin-theme-color, #3858e9);
-		color: #fff;
-		font-family: dashicons, sans-serif;
-		font-size: 11px;
-		line-height: 1.6;
-		white-space: nowrap;
-		text-overflow: ellipsis;
-		pointer-events: none;
-	}
+	margin-top: 16px !important;
 }
 
-// 現在フロントで非表示のブロック。内容を薄く見せ、破線の枠で囲い、
-// 右上に目隠しアイコンを重ねる。すべて ::before 1つで描く。
-// - 薄く見せるのはブロック自身の opacity ではなく、擬似要素に敷いた白の膜。
-//   opacity だと擬似要素も道連れに薄くなり、枠とアイコンまで見えなくなる。
-// - 枠はブロック本体の border / outline ではなく擬似要素の outline
-//   （ブロック自身の枠線設定と衝突しない）。内容との間に余白を取るため
-//   outline-offset で外側に描く。擬似要素自体を外側にはみ出させる（負の inset）
-//   と全幅ブロックでキャンバスの右端を超えて横スクロールが出るが、
-//   outline はスクロール領域に含まれない。角丸は outline が border-radius に
-//   追従する。
-// - アイコンは content のグリフを padding と text-align で右上に寄せ、その
-//   背後に radial-gradient で白い円を敷く（暗い画像や背景色の上でも見える
-//   ように）。円の位置・大きさとグリフの位置は padding / line-height /
-//   font-size で揃えている（28pxの円、16pxのグリフ、右上から6px）。
-.hidden-blocks-hidden-now::before {
-	content: "\f530";
+/*
+ * スケジュール設定済みのブロック。破線の枠で囲い、右上にアイコンを重ねる。
+ * 現在フロントに出ているブロックは管理画面テーマ色の枠＋時計アイコン、
+ * 出ていないブロックは下のルールでグレーの枠＋目隠しアイコンに差し替える。
+ *
+ * - 枠はブロック本体の border / outline ではなく擬似要素の outline
+ *   （ブロック自身の枠線設定と衝突しない）。内容との間に余白を取るため
+ *   outline-offset で外側に描く。擬似要素自体を外側にはみ出させる（負の inset）
+ *   と全幅ブロックでキャンバスの右端を超えて横スクロールが出るが、
+ *   outline はスクロール領域に含まれない。角丸は outline が border-radius に
+ *   追従する。
+ * - アイコンは content のグリフを padding と text-align で右上に寄せ、その
+ *   背後に radial-gradient で白い円を敷く（暗い画像や背景色の上でも見える
+ *   ように）。円の位置・大きさとグリフの位置は padding / line-height /
+ *   font-size で揃えている（32pxの円、20pxのグリフ、右上から6px）。
+ */
+.hidden-blocks-scheduled::before {
+	content: "\f469"; // dashicons-clock
 	position: absolute;
 	inset: 0;
 	z-index: 10;
-	background-color: rgba(255, 255, 255, 0.6);
 	background-image: radial-gradient(closest-side, #fffe 96%, transparent);
 	background-position: top 6px right 6px;
-	background-size: 28px 28px;
+	background-size: 32px 32px;
 	background-repeat: no-repeat;
-	outline: 1px dashed #757575;
+	outline: 1px dashed var(--wp-admin-theme-color, #3858e9);
 	outline-offset: 8px;
 	border-radius: 4px;
 	padding: 6px 12px;
-	color: #757575;
+	color: var(--wp-admin-theme-color, #3858e9);
 	font-family: dashicons, sans-serif;
-	font-size: 16px;
-	line-height: 28px;
+	font-size: 20px;
+	line-height: 32px;
 	text-align: right;
 	pointer-events: none;
+}
+
+/*
+ * 現在フロントで非表示のブロック。上のルールとの差は、目隠しアイコン・
+ * グレーの枠・内容を薄く見せる白の膜の3点。
+ * 薄く見せるのはブロック自身の opacity ではなく、擬似要素に敷いた白の膜。
+ * opacity だと擬似要素も道連れに薄くなり、枠とアイコンまで見えなくなる。
+ *
+ * 上のルールと詳細度が同じ(0,1,1)なので、必ずこちらを後に置くこと。
+ */
+.hidden-blocks-hidden-now::before {
+	content: "\f530"; // dashicons-hidden
+	background-color: rgba(255, 255, 255, 0.6);
+	outline-color: #757575;
+	color: #757575;
+}
+
+/*
+ * ツールバーのボタンから開くドロップダウン。サイドバーと同じ入力欄一式を
+ * 入れる。パネルと違ってコアの余白が付かないので、内側の余白と欄同士の
+ * 間隔をここで持つ。
+ */
+.hidden-blocks-dropdown .components-popover__content {
+	padding: 16px;
+	min-width: 280px;
+
+	> * + * {
+		margin-top: 16px;
+	}
 }
 
 /*
