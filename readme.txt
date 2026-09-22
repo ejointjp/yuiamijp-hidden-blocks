@@ -62,6 +62,15 @@ The site timezone from Settings → General.
 1. The "Visibility schedule" panel in the block sidebar.
 2. Scheduled blocks in the editor: a clock icon while visible, a hidden icon while hidden.
 
+== Development ==
+
+The editor script in `build/` is compiled from the sources in `src/`, which ship with this plugin. Building it yourself needs Node.js and pnpm:
+
+`pnpm install`
+`pnpm build`
+
+The build runs @wordpress/scripts and writes `build/index.js`, `build/index.css`, `build/index-rtl.css` and `build/index.asset.php`. The plugin reads its script dependencies and version from `build/index.asset.php`, so the editor only picks up a change after a build.
+
 == Changelog ==
 
 = 0.1.0 =

@@ -37,7 +37,9 @@
 - phpcs の ruleset ファイル名: `.phpcs.xml.dist`
 - **`src/` を触ったら `pnpm build` を通すこと。** enqueue は `build/index.asset.php` から
   依存と版を読むため、ビルドしないと変更が反映されない
-- 配布物は `build/` と `languages/` を含み、`src/` は含めない（.distignore 参照）
+- 配布物は `build/` `languages/` に加えて `src/` と `package.json` を含む（.distignore 参照）。
+  wordpress.org のガイドライン4がビルド前のソースとビルド手順への公開アクセスを求めており、
+  GitHub リポジトリが private のため配布物側に同梱して満たしている
 - 属性名 `hiddenBlocksStart` / `hiddenBlocksEnd` と日時形式 `Y-m-d\TH:i:s`（サイトタイムゾーンの
   ローカル日時）は公開後変更不可（保存済み投稿を壊すため）
 - DBに独自データを持たない方針（オプション・テーブル・トランジェント禁止）。
