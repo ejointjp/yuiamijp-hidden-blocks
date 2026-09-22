@@ -219,8 +219,11 @@ function ScheduleFields( {
 					setAttributes( { hiddenBlocksEnd: next } )
 				}
 			/>
-			{ !! hiddenBlocksStart &&
-				!! hiddenBlocksEnd &&
+			{ /* 形式外の値はフロントでその条件ごと無視されるため、警告の
+			     対象にもしない。検証を通った値は同一形式のゼロ埋め
+			     文字列なので、辞書順比較が時系列比較になる。 */ }
+			{ isValidDateValue( hiddenBlocksStart ) &&
+				isValidDateValue( hiddenBlocksEnd ) &&
 				hiddenBlocksStart >= hiddenBlocksEnd && (
 					<Notice status="warning" isDismissible={ false }>
 						{ __(
@@ -247,7 +250,11 @@ const withSchedulePanel = createHigherOrderComponent( ( BlockEdit ) => {
 	return ( props ) => {
 		const { setAttributes } = props;
 		const { hiddenBlocksStart, hiddenBlocksEnd } = props.attributes || {};
-		const hasSchedule = !! ( hiddenBlocksStart || hiddenBlocksEnd );
+		// 形式外の値は目印（withScheduleIndicator）側でも無視されるため、
+		// ツールバーボタンの出し分けも検証を通った値だけで判断する。
+		const hasSchedule =
+			isValidDateValue( hiddenBlocksStart ) ||
+			isValidDateValue( hiddenBlocksEnd );
 		const fields = (
 			<ScheduleFields
 				hiddenBlocksStart={ hiddenBlocksStart }
