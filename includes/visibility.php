@@ -3,10 +3,10 @@
  * 表示スケジュールの判定ロジック。
  *
  * WordPress関数に依存しない純粋関数のみを置く（スタンドアロンテスト対象）。
- * 現在日時とタイムゾーンは呼び出し側（hidden-blocks.php）が
+ * 現在日時とタイムゾーンは呼び出し側（yuiamijp-hidden-blocks.php）が
  * current_datetime() / wp_timezone() から渡す。
  *
- * @package Hidden_Blocks
+ * @package Yuiamijp_Hidden_Blocks
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param DateTimeZone $timezone サイトのタイムゾーン。
  * @return DateTimeImmutable|null 変換結果。形式外はnull。
  */
-function hidden_blocks_parse_datetime( $value, DateTimeZone $timezone ) {
+function yuiamijp_hidden_blocks_parse_datetime( $value, DateTimeZone $timezone ) {
 	if ( ! is_string( $value ) || '' === $value ) {
 		return null;
 	}
@@ -56,13 +56,13 @@ function hidden_blocks_parse_datetime( $value, DateTimeZone $timezone ) {
  * @param DateTimeZone      $timezone サイトのタイムゾーン。
  * @return bool 隠すべきならtrue。
  */
-function hidden_blocks_is_hidden( array $attrs, DateTimeImmutable $now, DateTimeZone $timezone ) {
-	$start = hidden_blocks_parse_datetime( isset( $attrs['hiddenBlocksStart'] ) ? $attrs['hiddenBlocksStart'] : null, $timezone );
+function yuiamijp_hidden_blocks_is_hidden( array $attrs, DateTimeImmutable $now, DateTimeZone $timezone ) {
+	$start = yuiamijp_hidden_blocks_parse_datetime( isset( $attrs['hiddenBlocksStart'] ) ? $attrs['hiddenBlocksStart'] : null, $timezone );
 	if ( null !== $start && $now < $start ) {
 		return true;
 	}
 
-	$end = hidden_blocks_parse_datetime( isset( $attrs['hiddenBlocksEnd'] ) ? $attrs['hiddenBlocksEnd'] : null, $timezone );
+	$end = yuiamijp_hidden_blocks_parse_datetime( isset( $attrs['hiddenBlocksEnd'] ) ? $attrs['hiddenBlocksEnd'] : null, $timezone );
 	if ( null !== $end && $now >= $end ) {
 		return true;
 	}

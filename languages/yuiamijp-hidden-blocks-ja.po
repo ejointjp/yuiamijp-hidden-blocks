@@ -2,9 +2,10 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Hidden Blocks 0.1.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hidden-blocks\n"
-"POT-Creation-Date: 2026-09-22T04:34:56+00:00\n"
+"Project-Id-Version: yuiami.jp Hidden Blocks 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/yuiamijp-hidden-"
+"blocks\n"
+"POT-Creation-Date: 2026-09-30T14:53:49+00:00\n"
 "PO-Revision-Date: 2026-08-30T10:11:14+00:00\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -13,21 +14,16 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: hidden-blocks\n"
+"X-Domain: yuiamijp-hidden-blocks\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. Plugin Name of the plugin
-#: hidden-blocks.php
-msgid "Hidden Blocks"
-msgstr "Hidden Blocks"
-
-#. Plugin URI of the plugin
-#: hidden-blocks.php
-msgid "https://github.com/ejointjp/hidden-blocks"
-msgstr "https://github.com/ejointjp/hidden-blocks"
+#: yuiamijp-hidden-blocks.php
+msgid "yuiami.jp Hidden Blocks"
+msgstr "yuiami.jp Hidden Blocks"
 
 #. Description of the plugin
-#: hidden-blocks.php
+#: yuiamijp-hidden-blocks.php
 msgid ""
 "Show or hide any block on a schedule. No settings screen — just two fields "
 "on every block."
@@ -36,7 +32,7 @@ msgstr ""
 "目が付くだけです。"
 
 #. Author of the plugin
-#: hidden-blocks.php
+#: yuiamijp-hidden-blocks.php
 msgid "Takashi Fujisaki"
 msgstr "Takashi Fujisaki"
 

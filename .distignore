@@ -14,3 +14,10 @@ CLAUDE.md
 pnpm-lock.yaml
 pnpm-workspace.yaml
 *.zip
+
+# 翻訳ファイル。translate.wordpress.orgが言語パックとして配信するため同梱しない。
+# 原本のlanguages/*.potだけを残す（Domain Pathが指すlanguages/を配布物に残すため）。
+*.po
+*.mo
+*.l10n.php
+languages/*.json

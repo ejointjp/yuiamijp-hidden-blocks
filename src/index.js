@@ -1,5 +1,5 @@
 /**
- * Hidden Blocks エディタ拡張。
+ * yuiami.jp Hidden Blocks エディタ拡張。
  *
  * 全ブロックにスケジュール属性を注入し、サイドバーに
  * 「Visibility schedule」パネルを追加する。
@@ -40,7 +40,7 @@ const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})$/;
  * 属性の日時文字列が形式・実在の両方を満たすかを判定する。
  *
  * 形式外・実在しない日時は false を返す。呼び出し側はその条件を無視する
- * （PHP側の hidden_blocks_parse_datetime() と同じフェイルオープン）。
+ * （PHP側の yuiamijp_hidden_blocks_parse_datetime() と同じフェイルオープン）。
  *
  * @param {?string} value 属性値。
  * @return {boolean} 妥当な日時ならtrue。
@@ -128,7 +128,7 @@ function addScheduleAttributes( settings ) {
 }
 addFilter(
 	'blocks.registerBlockType',
-	'hidden-blocks/add-attributes',
+	'yuiamijp-hidden-blocks/add-attributes',
 	addScheduleAttributes
 );
 
@@ -148,13 +148,13 @@ function ScheduleField( { label, value, onChange } ) {
 	// BaseControlはlabel指定時にidも必須（未指定はeslintの
 	// no-base-control-with-label-without-idで検出される）。1ブロックにつき
 	// 本欄が2つ（開始・終了）同時に描画されるため、固定文字列だと衝突する。
-	const id = useInstanceId( ScheduleField, 'hidden-blocks-field' );
+	const id = useInstanceId( ScheduleField, 'yuiamijp-hidden-blocks-field' );
 	return (
 		<BaseControl
 			__nextHasNoMarginBottom
 			id={ id }
 			label={ label }
-			className="hidden-blocks-field"
+			className="yuiamijp-hidden-blocks-field"
 		>
 			{ value ? (
 				<>
@@ -168,7 +168,7 @@ function ScheduleField( { label, value, onChange } ) {
 						isDestructive
 						onClick={ () => onChange( undefined ) }
 					>
-						{ __( 'Clear', 'hidden-blocks' ) }
+						{ __( 'Clear', 'yuiamijp-hidden-blocks' ) }
 					</Button>
 				</>
 			) : (
@@ -180,7 +180,7 @@ function ScheduleField( { label, value, onChange } ) {
 						)
 					}
 				>
-					{ __( 'Set date and time', 'hidden-blocks' ) }
+					{ __( 'Set date and time', 'yuiamijp-hidden-blocks' ) }
 				</Button>
 			) }
 		</BaseControl>
@@ -206,14 +206,14 @@ function ScheduleFields( {
 	return (
 		<>
 			<ScheduleField
-				label={ __( 'Show from', 'hidden-blocks' ) }
+				label={ __( 'Show from', 'yuiamijp-hidden-blocks' ) }
 				value={ hiddenBlocksStart }
 				onChange={ ( next ) =>
 					setAttributes( { hiddenBlocksStart: next } )
 				}
 			/>
 			<ScheduleField
-				label={ __( 'Show until', 'hidden-blocks' ) }
+				label={ __( 'Show until', 'yuiamijp-hidden-blocks' ) }
 				value={ hiddenBlocksEnd }
 				onChange={ ( next ) =>
 					setAttributes( { hiddenBlocksEnd: next } )
@@ -228,7 +228,7 @@ function ScheduleFields( {
 					<Notice status="warning" isDismissible={ false }>
 						{ __(
 							'The start is at or after the end, so this block is never shown.',
-							'hidden-blocks'
+							'yuiamijp-hidden-blocks'
 						) }
 					</Notice>
 				) }
@@ -269,7 +269,7 @@ const withSchedulePanel = createHigherOrderComponent( ( BlockEdit ) => {
 				{ hasSchedule && (
 					<BlockControls group="block">
 						<Dropdown
-							contentClassName="hidden-blocks-dropdown"
+							contentClassName="yuiamijp-hidden-blocks-dropdown"
 							popoverProps={ { placement: 'bottom-start' } }
 							renderToggle={ ( { isOpen, onToggle } ) => (
 								<ToolbarButton
@@ -285,7 +285,7 @@ const withSchedulePanel = createHigherOrderComponent( ( BlockEdit ) => {
 									}
 									label={ __(
 										'Visibility schedule',
-										'hidden-blocks'
+										'yuiamijp-hidden-blocks'
 									) }
 									onClick={ onToggle }
 									aria-expanded={ isOpen }
@@ -298,7 +298,10 @@ const withSchedulePanel = createHigherOrderComponent( ( BlockEdit ) => {
 				) }
 				<InspectorControls>
 					<PanelBody
-						title={ __( 'Visibility schedule', 'hidden-blocks' ) }
+						title={ __(
+							'Visibility schedule',
+							'yuiamijp-hidden-blocks'
+						) }
 						initialOpen={ hasSchedule }
 					>
 						{ fields }
@@ -310,15 +313,15 @@ const withSchedulePanel = createHigherOrderComponent( ( BlockEdit ) => {
 }, 'withSchedulePanel' );
 addFilter(
 	'editor.BlockEdit',
-	'hidden-blocks/schedule-panel',
+	'yuiamijp-hidden-blocks/schedule-panel',
 	withSchedulePanel
 );
 
 /**
  * スケジュール設定済みブロックにエディタ内で目印を付けるHOC。
  *
- * - hidden-blocks-scheduled: 設定あり（破線の枠＋右上に時計アイコン）
- * - hidden-blocks-hidden-now: 現在が期間外（上に加えて薄表示にし、枠を
+ * - yuiamijp-hidden-blocks-scheduled: 設定あり（破線の枠＋右上に時計アイコン）
+ * - yuiamijp-hidden-blocks-hidden-now: 現在が期間外（上に加えて薄表示にし、枠を
  *   グレー・アイコンを目隠しに差し替える）
  */
 const withScheduleIndicator = createHigherOrderComponent(
@@ -336,9 +339,9 @@ const withScheduleIndicator = createHigherOrderComponent(
 			}
 
 			const className =
-				'hidden-blocks-scheduled' +
+				'yuiamijp-hidden-blocks-scheduled' +
 				( isHiddenNow( hiddenBlocksStart, hiddenBlocksEnd )
-					? ' hidden-blocks-hidden-now'
+					? ' yuiamijp-hidden-blocks-hidden-now'
 					: '' );
 
 			// 他プラグインが同じeditor.BlockListBlockフィルタで付けたクラスを
@@ -359,6 +362,6 @@ const withScheduleIndicator = createHigherOrderComponent(
 );
 addFilter(
 	'editor.BlockListBlock',
-	'hidden-blocks/schedule-indicator',
+	'yuiamijp-hidden-blocks/schedule-indicator',
 	withScheduleIndicator
 );

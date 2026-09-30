@@ -3,9 +3,9 @@
  * スケジュール属性のサーバー側登録。
  *
  * WordPress関数に依存しない純粋関数のみを置く（スタンドアロンテスト対象）。
- * register_block_type_args フィルタへの登録は hidden-blocks.php が行う。
+ * register_block_type_args フィルタへの登録は yuiamijp-hidden-blocks.php が行う。
  *
- * @package Hidden_Blocks
+ * @package Yuiamijp_Hidden_Blocks
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param mixed $args register_block_type() の引数。
  * @return mixed 属性を足した引数。配列以外はそのまま返す。
  */
-function hidden_blocks_add_schedule_attributes( $args ) {
+function yuiamijp_hidden_blocks_add_schedule_attributes( $args ) {
 	if ( ! is_array( $args ) ) {
 		return $args;
 	}

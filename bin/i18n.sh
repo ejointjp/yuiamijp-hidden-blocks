@@ -11,7 +11,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-SLUG="hidden-blocks"
+SLUG="yuiamijp-hidden-blocks"
 POT="languages/${SLUG}.pot"
 TMP_POT="$(mktemp -t "${SLUG}.pot")"
 TMP_PO="$(mktemp -t "${SLUG}.po")"

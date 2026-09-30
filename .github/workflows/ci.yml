@@ -121,10 +121,10 @@ jobs:
       # スラッグとして使うため。ずれると TextDomainMismatch が大量に出る）。
       - name: Prepare distribution copy
         run: |
-          mkdir -p ../dist/hidden-blocks
-          rsync -a --exclude-from=.distignore ./ ../dist/hidden-blocks/
+          mkdir -p ../dist/yuiamijp-hidden-blocks
+          rsync -a --exclude-from=.distignore ./ ../dist/yuiamijp-hidden-blocks/
 
       - name: Run Plugin Check
         uses: WordPress/plugin-check-action@v1
         with:
-          build-dir: ../dist/hidden-blocks
+          build-dir: ../dist/yuiamijp-hidden-blocks

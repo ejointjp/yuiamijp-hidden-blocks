@@ -12,16 +12,16 @@
  */
 
 // 破線の枠と内容の間隔（outline-offset）。
-$hidden-blocks-offset: 6px;
+$yuiamijp-hidden-blocks-offset: 6px;
 // 枠がブロックの外側にはみ出す量。上の間隔に線の太さ1pxを足した値。
-$hidden-blocks-overhang: $hidden-blocks-offset + 1px;
+$yuiamijp-hidden-blocks-overhang: $yuiamijp-hidden-blocks-offset + 1px;
 // ブロック同士の標準的な間隔。枠の外側にこれだけ残るようにする。
-$hidden-blocks-gap: 16px;
+$yuiamijp-hidden-blocks-gap: 16px;
 
-.hidden-blocks-scheduled {
+.yuiamijp-hidden-blocks-scheduled {
 	position: relative;
 
-	// 枠は上下左右に $hidden-blocks-overhang だけはみ出すので、その分を
+	// 枠は上下左右に $yuiamijp-hidden-blocks-overhang だけはみ出すので、その分を
 	// 間隔に上乗せする。枠を輪郭とみなしたときの外側の余白が、枠のない
 	// ブロック同士の間隔と揃う。上だけ 16px 確保していた頃は、スケジュール済みの
 	// ブロックが隣り合うと枠同士が2px食い込んでいた（16px - 9px - 9px）。
@@ -29,7 +29,7 @@ $hidden-blocks-gap: 16px;
 	// `:root :where(.is-layout-flow) > :first-child { margin-block-start: 0 }`
 	// が当たる。詳細度が同じ(0,2,0)で後に読まれるため、クラスを重ねても勝てない。
 	// テーマによって強さの変わる相手なので !important で確保する。
-	margin-block: $hidden-blocks-gap + $hidden-blocks-overhang !important;
+	margin-block: $yuiamijp-hidden-blocks-gap + $yuiamijp-hidden-blocks-overhang !important;
 }
 
 /*
@@ -37,8 +37,8 @@ $hidden-blocks-gap: 16px;
  * 片方の値しか残らないため、上の枠と下の枠ではみ出す分を二重に確保する。
  * 確保しないと、枠と枠の間隔だけが他より狭くなる。
  */
-.hidden-blocks-scheduled + .hidden-blocks-scheduled {
-	margin-block-start: $hidden-blocks-gap + $hidden-blocks-overhang * 2 !important;
+.yuiamijp-hidden-blocks-scheduled + .yuiamijp-hidden-blocks-scheduled {
+	margin-block-start: $yuiamijp-hidden-blocks-gap + $yuiamijp-hidden-blocks-overhang * 2 !important;
 }
 
 /*
@@ -57,7 +57,7 @@ $hidden-blocks-gap: 16px;
  *   ように）。円の位置・大きさとグリフの位置は padding / line-height /
  *   font-size で揃えている（32pxの円、20pxのグリフ、右上から6px）。
  */
-.hidden-blocks-scheduled::before {
+.yuiamijp-hidden-blocks-scheduled::before {
 	content: "\f469"; // dashicons-clock
 	position: absolute;
 	inset: 0;
@@ -67,7 +67,7 @@ $hidden-blocks-gap: 16px;
 	background-size: 32px 32px;
 	background-repeat: no-repeat;
 	outline: 1px dashed var(--wp-admin-theme-color, #3858e9);
-	outline-offset: $hidden-blocks-offset;
+	outline-offset: $yuiamijp-hidden-blocks-offset;
 	border-radius: 4px;
 	padding: 6px 12px;
 	color: var(--wp-admin-theme-color, #3858e9);
@@ -86,7 +86,7 @@ $hidden-blocks-gap: 16px;
  *
  * 上のルールと詳細度が同じ(0,1,1)なので、必ずこちらを後に置くこと。
  */
-.hidden-blocks-hidden-now::before {
+.yuiamijp-hidden-blocks-hidden-now::before {
 	content: "\f530"; // dashicons-hidden
 	background-color: rgba(255, 255, 255, 0.6);
 	outline-color: #757575;
@@ -98,7 +98,7 @@ $hidden-blocks-gap: 16px;
  * 入れる。パネルと違ってコアの余白が付かないので、内側の余白と欄同士の
  * 間隔をここで持つ。
  */
-.hidden-blocks-dropdown .components-popover__content {
+.yuiamijp-hidden-blocks-dropdown .components-popover__content {
 	padding: 16px;
 	min-width: 280px;
 
@@ -119,6 +119,6 @@ $hidden-blocks-gap: 16px;
  * ポップオーバーでしか使わないため顕在化しない。
  * ピッカー内部の余白は Fieldset 側が持っているので、ここでは 0 にしてよい。
  */
-.hidden-blocks-field .components-datetime .components-base-control {
+.yuiamijp-hidden-blocks-field .components-datetime .components-base-control {
 	margin-bottom: 0;
 }

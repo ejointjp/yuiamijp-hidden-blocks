@@ -1,4 +1,4 @@
-=== Hidden Blocks ===
+=== yuiami.jp Hidden Blocks ===
 Contributors: ejointjp
 Tags: blocks, schedule, visibility, hide, date
 Requires at least: 6.6
@@ -12,7 +12,7 @@ Show or hide any block on a schedule. No settings screen — just two fields on 
 
 == Description ==
 
-Hidden Blocks adds a simple visibility schedule to every block. Pick a start date, an end date, or both, and the block is shown only inside that window. Outside the window, the block's HTML is not rendered at all.
+yuiami.jp Hidden Blocks adds a simple visibility schedule to every block. Pick a start date, an end date, or both, and the block is shown only inside that window. Outside the window, the block's HTML is not rendered at all.
 
 Built to stay simple:
 
@@ -27,7 +27,7 @@ Built to stay simple:
 
 == Installation ==
 
-1. Upload the plugin files to the `/wp-content/plugins/hidden-blocks` directory, or install the plugin through the WordPress plugins screen directly.
+1. Upload the plugin files to the `/wp-content/plugins/yuiamijp-hidden-blocks` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress.
 3. Select any block in the editor and open the "Visibility schedule" panel in the sidebar.
 

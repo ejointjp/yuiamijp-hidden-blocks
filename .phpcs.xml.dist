@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="Hidden Blocks">
-	<description>WordPress Coding Standards for Hidden Blocks</description>
+<ruleset name="yuiami.jp Hidden Blocks">
+	<description>WordPress Coding Standards for yuiami.jp Hidden Blocks</description>
 
 	<file>.</file>
 	<exclude-pattern>*/node_modules/*</exclude-pattern>

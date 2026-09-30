@@ -5,7 +5,7 @@
  * 実行: php tests/test-<name>.php （各テストが先頭でこれをrequireする）
  * includes/visibility.php はWP非依存の素PHPなので、WordPressスタブは不要。
  *
- * @package Hidden_Blocks
+ * @package Yuiamijp_Hidden_Blocks
  */
 
 // phpcs:ignoreFile -- テスト補助ファイルのためWPCSの対象外とする。
@@ -15,7 +15,7 @@
 // missing_direct_file_access_protection のERRORになる）ため、テスト用の定数を
 // 条件に足すのではなく、ここでABSPATHを定義して読み込めるようにする。
 define( 'ABSPATH', dirname( __DIR__ ) . '/' );
-define( 'HIDDEN_BLOCKS_TEST_PLUGIN_DIR', dirname( __DIR__ ) . '/' );
+define( 'YUIAMIJP_HIDDEN_BLOCKS_TEST_PLUGIN_DIR', dirname( __DIR__ ) . '/' );
 
 $GLOBALS['hb_test_failures'] = 0;
 $GLOBALS['hb_test_count']    = 0;

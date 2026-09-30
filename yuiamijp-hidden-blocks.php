@@ -1,7 +1,6 @@
 <?php
 /**
- * Plugin Name: Hidden Blocks
- * Plugin URI: https://github.com/ejointjp/hidden-blocks
+ * Plugin Name: yuiami.jp Hidden Blocks
  * Description: Show or hide any block on a schedule. No settings screen — just two fields on every block.
  * Version: 0.1.0
  * Requires at least: 6.6
@@ -9,50 +8,50 @@
  * Author: Takashi Fujisaki
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: hidden-blocks
+ * Text Domain: yuiamijp-hidden-blocks
  * Domain Path: /languages
  *
- * @package Hidden_Blocks
+ * @package Yuiamijp_Hidden_Blocks
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HIDDEN_BLOCKS_VERSION', '0.1.0' );
-define( 'HIDDEN_BLOCKS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
-define( 'HIDDEN_BLOCKS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+define( 'YUIAMIJP_HIDDEN_BLOCKS_VERSION', '0.1.0' );
+define( 'YUIAMIJP_HIDDEN_BLOCKS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+define( 'YUIAMIJP_HIDDEN_BLOCKS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
-require HIDDEN_BLOCKS_PLUGIN_DIR . 'includes/visibility.php';
-require HIDDEN_BLOCKS_PLUGIN_DIR . 'includes/attributes.php';
+require YUIAMIJP_HIDDEN_BLOCKS_PLUGIN_DIR . 'includes/visibility.php';
+require YUIAMIJP_HIDDEN_BLOCKS_PLUGIN_DIR . 'includes/attributes.php';
 
 /**
  * スケジュール期間外のブロックの出力を空にする。
  *
  * 属性を持たないブロックは即returnするため、通常のページ表示への
  * オーバーヘッドは実質ゼロ。block-rendererルート（エディタのプレビュー）は
- * hidden_blocks_is_block_renderer_request() で除外する。
+ * yuiamijp_hidden_blocks_is_block_renderer_request() で除外する。
  *
  * @param string $block_content ブロックのHTML出力。
  * @param array  $block         パース済みブロック（attrs含む）。
  * @return string 期間外なら空文字、それ以外は元の出力。
  */
-function hidden_blocks_filter_render_block( $block_content, $block ) {
+function yuiamijp_hidden_blocks_filter_render_block( $block_content, $block ) {
 	if ( empty( $block['attrs']['hiddenBlocksStart'] ) && empty( $block['attrs']['hiddenBlocksEnd'] ) ) {
 		return $block_content;
 	}
 
-	if ( hidden_blocks_is_block_renderer_request() ) {
+	if ( yuiamijp_hidden_blocks_is_block_renderer_request() ) {
 		return $block_content;
 	}
 
-	if ( hidden_blocks_is_hidden( $block['attrs'], current_datetime(), wp_timezone() ) ) {
+	if ( yuiamijp_hidden_blocks_is_hidden( $block['attrs'], current_datetime(), wp_timezone() ) ) {
 		return '';
 	}
 
 	return $block_content;
 }
-add_filter( 'render_block', 'hidden_blocks_filter_render_block', 10, 2 );
+add_filter( 'render_block', 'yuiamijp_hidden_blocks_filter_render_block', 10, 2 );
 
 // 属性はエディタ側（src/index.js の blocks.registerBlockType）だけでなく、サーバー側の
 // ブロック登録にも足す。エディタのServerSideRenderが叩く /wp/v2/block-renderer/<name> は
@@ -60,7 +59,7 @@ add_filter( 'render_block', 'hidden_blocks_filter_render_block', 10, 2 );
 // 検証するため、サーバーに未登録の属性が付いているとダイナミックブロック（core/archives・
 // core/rss 等）のプレビューが400で落ちる。プラグイン読み込み時点でフックしておけば、
 // コアブロックを含む全ブロックの登録（init）に間に合う。
-add_filter( 'register_block_type_args', 'hidden_blocks_add_schedule_attributes' );
+add_filter( 'register_block_type_args', 'yuiamijp_hidden_blocks_add_schedule_attributes' );
 
 /**
  * 現在のリクエストがブロックエディタのプレビュー描画（block-rendererルート）かを判定する。
@@ -81,7 +80,7 @@ add_filter( 'register_block_type_args', 'hidden_blocks_add_schedule_attributes' 
  *
  * @return bool block-rendererルートへのRESTリクエスト中ならtrue。
  */
-function hidden_blocks_is_block_renderer_request() {
+function yuiamijp_hidden_blocks_is_block_renderer_request() {
 	if ( ! defined( 'REST_REQUEST' ) || ! REST_REQUEST ) {
 		return false;
 	}
@@ -102,8 +101,8 @@ function hidden_blocks_is_block_renderer_request() {
  *
  * @return array|null dependencies と version。読めなければnull。
  */
-function hidden_blocks_get_editor_asset() {
-	$asset_file = HIDDEN_BLOCKS_PLUGIN_DIR . 'build/index.asset.php';
+function yuiamijp_hidden_blocks_get_editor_asset() {
+	$asset_file = YUIAMIJP_HIDDEN_BLOCKS_PLUGIN_DIR . 'build/index.asset.php';
 	if ( ! file_exists( $asset_file ) ) {
 		return null;
 	}
@@ -115,29 +114,29 @@ function hidden_blocks_get_editor_asset() {
 
 	return array(
 		'dependencies' => isset( $asset['dependencies'] ) ? $asset['dependencies'] : array(),
-		'version'      => isset( $asset['version'] ) ? $asset['version'] : HIDDEN_BLOCKS_VERSION,
+		'version'      => isset( $asset['version'] ) ? $asset['version'] : YUIAMIJP_HIDDEN_BLOCKS_VERSION,
 	);
 }
 
 /**
  * ブロックエディタ用のスクリプトを読み込む。
  */
-function hidden_blocks_enqueue_editor_assets() {
-	$asset = hidden_blocks_get_editor_asset();
+function yuiamijp_hidden_blocks_enqueue_editor_assets() {
+	$asset = yuiamijp_hidden_blocks_get_editor_asset();
 	if ( null === $asset ) {
 		return;
 	}
 
 	wp_enqueue_script(
-		'hidden-blocks-editor',
-		HIDDEN_BLOCKS_PLUGIN_URL . 'build/index.js',
+		'yuiamijp-hidden-blocks-editor',
+		YUIAMIJP_HIDDEN_BLOCKS_PLUGIN_URL . 'build/index.js',
 		$asset['dependencies'],
 		$asset['version'],
 		true
 	);
-	wp_set_script_translations( 'hidden-blocks-editor', 'hidden-blocks', HIDDEN_BLOCKS_PLUGIN_DIR . 'languages' );
+	wp_set_script_translations( 'yuiamijp-hidden-blocks-editor', 'yuiamijp-hidden-blocks', YUIAMIJP_HIDDEN_BLOCKS_PLUGIN_DIR . 'languages' );
 }
-add_action( 'enqueue_block_editor_assets', 'hidden_blocks_enqueue_editor_assets' );
+add_action( 'enqueue_block_editor_assets', 'yuiamijp_hidden_blocks_enqueue_editor_assets' );
 
 /**
  * エディタ内の目印のスタイルを読み込む。
@@ -148,25 +147,25 @@ add_action( 'enqueue_block_editor_assets', 'hidden_blocks_enqueue_editor_assets'
  * enqueue_block_assets なので、スタイルだけそちらで読み込む。
  * このフックはフロントでも発火するが、目印はエディタ専用のためis_admin()で限定する。
  */
-function hidden_blocks_enqueue_editor_styles() {
+function yuiamijp_hidden_blocks_enqueue_editor_styles() {
 	if ( ! is_admin() ) {
 		return;
 	}
 
-	if ( ! file_exists( HIDDEN_BLOCKS_PLUGIN_DIR . 'build/index.css' ) ) {
+	if ( ! file_exists( YUIAMIJP_HIDDEN_BLOCKS_PLUGIN_DIR . 'build/index.css' ) ) {
 		return;
 	}
 
-	$asset   = hidden_blocks_get_editor_asset();
-	$version = null === $asset ? HIDDEN_BLOCKS_VERSION : $asset['version'];
+	$asset   = yuiamijp_hidden_blocks_get_editor_asset();
+	$version = null === $asset ? YUIAMIJP_HIDDEN_BLOCKS_VERSION : $asset['version'];
 
 	wp_enqueue_style(
-		'hidden-blocks-editor',
-		HIDDEN_BLOCKS_PLUGIN_URL . 'build/index.css',
+		'yuiamijp-hidden-blocks-editor',
+		YUIAMIJP_HIDDEN_BLOCKS_PLUGIN_URL . 'build/index.css',
 		array( 'dashicons' ),
 		$version
 	);
 	// RTLサイトではbuild/index-rtl.css（バッジが左側）に差し替える。
-	wp_style_add_data( 'hidden-blocks-editor', 'rtl', 'replace' );
+	wp_style_add_data( 'yuiamijp-hidden-blocks-editor', 'rtl', 'replace' );
 }
-add_action( 'enqueue_block_assets', 'hidden_blocks_enqueue_editor_styles' );
+add_action( 'enqueue_block_assets', 'yuiamijp_hidden_blocks_enqueue_editor_styles' );
