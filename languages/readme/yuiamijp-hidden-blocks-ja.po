@@ -1,0 +1,144 @@
+# Translation of Plugins - yuiami.jp Hidden Blocks - Stable Readme (latest release) in Japanese
+# This file is distributed under the same license as the Plugins - yuiami.jp Hidden Blocks - Stable Readme (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: +0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: GlotPress/4.1.0\n"
+"Language: ja_JP\n"
+"Project-Id-Version: Plugins - yuiami.jp Hidden Blocks - Stable Readme (latest release)\n"
+
+#. Short description.
+msgid "Show or hide any block on a schedule. No settings screen — just two fields on every block."
+msgstr "ブロックを日時指定で表示・非表示にします。設定画面はなく、各ブロックに2つの項目が付くだけです。"
+
+#. Plugin name.
+msgid "yuiami.jp Hidden Blocks"
+msgstr "yuiami.jp Hidden Blocks"
+
+#. Found in faq paragraph.
+msgid "The site timezone from Settings → General."
+msgstr "設定 → 一般で指定したサイトのタイムゾーンです。"
+
+#. Found in faq paragraph.
+msgid "Yes. A hidden block's text is still stored as part of the post, and WordPress's built-in site search matches against that stored content. So the post itself can still appear in site search results because of words inside a currently hidden block, even though the block's output stays suppressed on the page. Don't rely on this plugin to hide sensitive information."
+msgstr "はい。非表示のブロックのテキストも投稿の一部として保存されており、WordPress に標準で備わっているサイト内検索は、その保存された内容を対象に検索します。そのため、ページ上ではブロックの出力が抑止されたままでも、現在非表示になっているブロック内の語句によって、投稿そのものがサイト内検索の結果に表示されることがあります。機密情報を隠す目的でこのプラグインを使わないでください。"
+
+#. Found in faq paragraph.
+msgid "No. The content stays in the editor. Only the front-end output is suppressed while the block is outside its schedule."
+msgstr "いいえ。コンテンツはエディターに残ります。ブロックが表示期間外にあるあいだ、フロントエンドへの出力だけが抑止されます。"
+
+#. Found in faq paragraph.
+msgid "Don't use it for anything that has to be gone on time: a price, a discount that has ended, a legal notice, terms of sale, or any deadline you are accountable for. Edit or unpublish that content instead."
+msgstr "価格、終了した割引、法的な告知、販売条件、責任を負う締め切りなど、時間どおりに消えていなければならないものには使わないでください。そうした内容は、編集するか非公開にしてください。"
+
+#. Found in faq paragraph.
+msgid "No. Read the schedule as \"around then\", not \"at that second\". On a cached site the change lands whenever the cache expires, which can be hours later."
+msgstr "いいえ。スケジュールは「その秒ちょうど」ではなく「そのころ」と考えてください。キャッシュを使っているサイトでは、キャッシュの有効期限が切れた時点で反映されるため、数時間後になることもあります。"
+
+#. Found in faq paragraph.
+msgid "Shorten the cache lifetime, or purge the cache at the scheduled time. A cache often sits outside WordPress, so this plugin cannot clear it for you."
+msgstr "キャッシュの有効期間を短くするか、予定した時刻にキャッシュをクリアしてください。キャッシュは WordPress の外側にあることが多いため、このプラグインからはクリアできません。"
+
+#. Found in faq paragraph.
+msgid "If you use a page cache (a caching plugin, a host-level cache, or a CDN), visitors keep getting the cached copy until it expires. A block can stay visible after its end time, and stay missing after its start time."
+msgstr "ページキャッシュ (キャッシュプラグイン、ホスティング側のキャッシュ、CDN) を使っていると、有効期限が切れるまで訪問者にはキャッシュされたページが表示され続けます。終了時刻を過ぎてもブロックが表示されたままになったり、開始時刻を過ぎても表示されなかったりすることがあります。"
+
+#. Found in faq header.
+msgid "Which timezone is used?"
+msgstr "どのタイムゾーンが使われますか ?"
+
+#. Found in faq header.
+msgid "Can hidden content still show up in WordPress's site search?"
+msgstr "非表示のコンテンツが WordPress のサイト内検索に出てくることはありますか ?"
+
+#. Found in faq header.
+msgid "Does hiding a block delete its content?"
+msgstr "ブロックを非表示にすると、コンテンツは削除されますか ?"
+
+#. Found in faq header.
+msgid "Can I rely on this to take something down at an exact time?"
+msgstr "正確な時刻に何かを取り下げる用途に使えますか ?"
+
+#. Found in faq header.
+msgid "A block did not appear or disappear at the scheduled time"
+msgstr "予定した時刻にブロックが表示・非表示にならない"
+
+#. Found in installation list item.
+msgid "Select any block in the editor and open the \"Visibility schedule\" panel in the sidebar."
+msgstr "エディターで任意のブロックを選択し、サイドバーの「表示スケジュール」パネルを開きます。"
+
+#. Found in installation list item.
+msgid "Activate the plugin through the 'Plugins' screen in WordPress."
+msgstr "WordPress の「プラグイン」画面でプラグインを有効化します。"
+
+#. Found in installation list item.
+msgid "Upload the plugin files to the <code>/wp-content/plugins/yuiamijp-hidden-blocks</code> directory, or install the plugin through the WordPress plugins screen directly."
+msgstr "プラグインのファイルを <code>/wp-content/plugins/yuiamijp-hidden-blocks</code> ディレクトリにアップロードするか、WordPress のプラグイン画面から直接インストールします。"
+
+#. Found in description paragraph.
+msgid "The build runs @wordpress/scripts and writes <code>build/index.js</code>, <code>build/index.css</code>, <code>build/index-rtl.css</code> and <code>build/index.asset.php</code>. The plugin reads its script dependencies and version from <code>build/index.asset.php</code>, so the editor only picks up a change after a build."
+msgstr "ビルドは @wordpress/scripts を実行し、<code>build/index.js</code>、<code>build/index.css</code>、<code>build/index-rtl.css</code>、<code>build/index.asset.php</code> を出力します。プラグインはスクリプトの依存関係とバージョンを <code>build/index.asset.php</code> から読み込むため、変更はビルドしたあとでなければエディターに反映されません。"
+
+#. Found in description paragraph.
+msgid "The editor script in <code>build/</code> is compiled from the sources in <code>src/</code>, which ship with this plugin. Building it yourself needs Node.js and pnpm:"
+msgstr "<code>build/</code> にあるエディター用のスクリプトは、このプラグインに同梱している <code>src/</code> のソースからコンパイルしたものです。自分でビルドするには Node.js と pnpm が必要です:"
+
+#. Found in description paragraph.
+msgid "Built to stay simple:"
+msgstr "シンプルであり続けるように作っています:"
+
+#. Found in description paragraph.
+msgid "yuiami.jp Hidden Blocks adds a simple visibility schedule to every block. Pick a start date, an end date, or both, and the block is shown only inside that window. Outside the window, the block's HTML is not rendered at all."
+msgstr "yuiami.jp Hidden Blocks は、すべてのブロックにシンプルな表示スケジュールを追加します。開始日時、終了日時、またはその両方を選ぶと、ブロックはその期間内だけ表示されます。期間外は、ブロックの HTML がまったく出力されません。"
+
+#. Found in description list item.
+msgid "No settings, no database tables. Nothing is left behind on uninstall."
+msgstr "設定もデータベースのテーブルも持たない。アンインストールしても何も残らない。"
+
+#. Found in description list item.
+msgid "Times follow your site's timezone setting."
+msgstr "時刻はサイトのタイムゾーン設定に従う。"
+
+#. Found in description list item.
+msgid "A button in the block toolbar opens the schedule, so it is always one click away."
+msgstr "ブロックツールバーのボタンからスケジュールを開けるので、いつでもワンクリックで設定できる。"
+
+#. Found in description list item.
+msgid "Scheduled blocks are marked in the editor with a dashed outline and a clock icon. Blocks that are currently hidden on the front end are dimmed instead, with a grey outline and a hidden icon."
+msgstr "スケジュールを設定したブロックは、エディター上で破線の枠と時計のアイコンで示す。現在フロントエンドで非表示になっているブロックは、代わりにグレーの枠と非表示のアイコンを付けて薄く表示する。"
+
+#. Found in description list item.
+msgid "Output is removed server-side, so hidden content never leaks into HTML, feeds, or search engines."
+msgstr "出力はサーバー側で取り除くため、非表示のコンテンツが HTML、フィード、検索エンジンに漏れることはない。"
+
+#. Found in description list item.
+msgid "Works with every block — core, third-party, and nested blocks."
+msgstr "コアのブロック、サードパーティのブロック、入れ子になったブロックなど、すべてのブロックで動作する。"
+
+#. Found in description list item.
+msgid "Two fields per block: \"Show from\" and \"Show until\". That's it."
+msgstr "ブロックごとの項目は「表示開始」と「表示終了」の2つ。それだけ。"
+
+#. Found in description list item.
+msgid "No settings screen. Install it and every block gets a \"Visibility schedule\" panel."
+msgstr "設定画面はない。インストールするだけで、すべてのブロックに「表示スケジュール」パネルが付く。"
+
+#. Found in description header.
+msgid "Development"
+msgstr "開発"
+
+#. Screenshot description.
+msgid "Scheduled blocks in the editor: a clock icon while visible, a hidden icon while hidden."
+msgstr "エディター上のスケジュールを設定したブロック: 表示中は時計のアイコン、非表示中は非表示のアイコン。"
+
+#. Screenshot description.
+msgid "The \"Visibility schedule\" panel in the block sidebar."
+msgstr "ブロックサイドバーの「表示スケジュール」パネル。"
+
+#. Found in changelog list item.
+msgid "Initial release."
+msgstr "初回リリース。"
