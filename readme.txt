@@ -3,7 +3,7 @@ Contributors: ejointjp
 Tags: blocks, schedule, visibility, hide, date
 Requires at least: 6.6
 Tested up to: 7.1
-Stable tag: 0.1.0
+Stable tag: 1.0.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -73,5 +73,5 @@ The build runs @wordpress/scripts and writes `build/index.js`, `build/index.css`
 
 == Changelog ==
 
-= 0.1.0 =
+= 1.0.0 =
 * Initial release.
