@@ -53,3 +53,5 @@ slugと識別子はドットを使えないので`yuiamijp`と書く。ブロッ
   ローカル日時）は公開後変更不可（保存済み投稿を壊すため）
 - DBに独自データを持たない方針（オプション・テーブル・トランジェント禁止）。
   この方針が守られている限り uninstall.php は不要
+- 公開は`/wp-plugin-publish`で行う。`v*`のタグをpushすると`.github/workflows/deploy.yml`が
+  wordpress.orgのSVNへ反映する。リポジトリ名とslugが違うため、workflowで`SLUG`を明示している
