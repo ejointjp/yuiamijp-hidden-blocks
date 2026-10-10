@@ -32,8 +32,8 @@ jobs:
       - name: Build
         run: pnpm run build
 
-      # SLUG は wordpress.org 側の slug を明示する。GitHub のリポジトリ名
-      # （hidden-blocks）とは違うため、既定のリポジトリ名に任せると別の slug に送られる。
+      # SLUG は wordpress.org 側の slug を明示する。既定ではリポジトリ名が使われるため、
+      # リポジトリ名が変わっても別の slug に送られないよう固定しておく。
       # 配布物の中身は .distignore が決める。
       - name: WordPress Plugin Deploy
         uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0

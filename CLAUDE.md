@@ -18,13 +18,14 @@
 | 関数・オプション接頭辞 | `yuiamijp_hidden_blocks_` |
 | スクリプトハンドル・CSSクラス・JSフィルター名前空間 | `yuiamijp-hidden-blocks` |
 | PHP 名前空間 | 使わない（関数ベース） |
-| GitHub | `ejointjp/hidden-blocks` |
+| GitHub | `ejointjp/yuiamijp-hidden-blocks` |
 | wordpress.org slug | `yuiamijp-hidden-blocks` |
 
 2026-09-23の初回審査で「Hidden Blocks」は一般的すぎると指摘され、承認済みのMedia Link Cardsと
 同じく先頭にブランド名を付けて改名した（旧slugは`hidden-blocks`）。表示名は`yuiami.jp`、
 slugと識別子はドットを使えないので`yuiamijp`と書く。ブロック属性名
-`hiddenBlocksStart` / `hiddenBlocksEnd`は変えていない。GitHubのリポジトリ名は旧名のまま。
+`hiddenBlocksStart` / `hiddenBlocksEnd`は変えていない。GitHubのリポジトリ名とローカルのフォルダー名も、
+2026-10-10に`yuiamijp-hidden-blocks`へ揃えた。
 
 ## 構成
 
@@ -54,4 +55,4 @@ slugと識別子はドットを使えないので`yuiamijp`と書く。ブロッ
 - DBに独自データを持たない方針（オプション・テーブル・トランジェント禁止）。
   この方針が守られている限り uninstall.php は不要
 - 公開は`/wp-plugin-publish`で行う。`v*`のタグをpushすると`.github/workflows/deploy.yml`が
-  wordpress.orgのSVNへ反映する。リポジトリ名とslugが違うため、workflowで`SLUG`を明示している
+  wordpress.orgのSVNへ反映する。workflowでは`SLUG`を明示している
