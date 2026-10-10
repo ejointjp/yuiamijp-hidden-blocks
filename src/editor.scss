@@ -94,6 +94,16 @@ $yuiamijp-hidden-blocks-gap: 16px;
 }
 
 /*
+ * 非表示のブロックを編集している間（ブロック自身か、その中のブロックを
+ * 選択中）は白の膜を外して、内容を通常の濃さで見せる。枠とアイコンは
+ * グレーのまま残し、非表示であることは引き続き分かるようにする。
+ */
+.yuiamijp-hidden-blocks-hidden-now.is-selected::before,
+.yuiamijp-hidden-blocks-hidden-now.has-child-selected::before {
+	background-color: transparent;
+}
+
+/*
  * ツールバーのボタンから開くドロップダウン。サイドバーと同じ入力欄一式を
  * 入れる。パネルと違ってコアの余白が付かないので、内側の余白と欄同士の
  * 間隔をここで持つ。
