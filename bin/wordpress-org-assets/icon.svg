@@ -1,11 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
   <!-- 地（作者のほかのプラグインのアイコンと同じ色） -->
   <rect width="256" height="256" fill="#f4f4f5"/>
-  <!-- ブロック。枠線は引かず、白い面と、タイトル・本文の線で表す -->
-  <rect x="44" y="44" width="148" height="148" rx="26" fill="#fff"/>
+  <!-- 隠れたブロック。面は塗らず、破線の枠とタイトル・本文の線で表す。
+       破線は周の長さを100とみなして20組（1辺に5組）。辺の中央に線、角の中央に隙間が来るようにずらす -->
+  <rect x="48" y="48" width="140" height="140" rx="24" fill="none" stroke="#a1a1aa" stroke-width="8"
+    stroke-linecap="round" pathLength="100" stroke-dasharray="1.6 3.4" stroke-dashoffset="-3.07"/>
   <rect x="72" y="86" width="92" height="16" rx="8" fill="#52525b"/>
   <rect x="72" y="116" width="60" height="12" rx="6" fill="#d4d4d8"/>
-  <!-- 右下の角にかかる時計（日時で切り替わる）。外側の円は地の色で、ブロックから浮かせる。
+  <!-- 右下の角にかかる時計（日時で切り替わる）。外側の円は地の色で、破線から浮かせる。
        差し色（yuiami.jpの#0094bc） -->
   <circle cx="186" cy="186" r="46" fill="#f4f4f5"/>
   <circle cx="186" cy="186" r="38" fill="#0094bc"/>
