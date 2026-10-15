@@ -35,6 +35,8 @@ slugと識別子はドットを使えないので`yuiamijp`と書く。ブロッ
 - `src/index.js` — エディタ拡張（属性注入・サイドバーパネル・バッジ）
 - `build/` — wp-scripts の出力。**gitignore 済みで、CI が `pnpm build` で生成する**
 - `tests/` — スタンドアロンテスト（`pnpm test:php` で実行。PHPUnit・wp-env・composer は使わない）
+- `.wordpress-org/` — wordpress.orgのプラグインページ用のアイコンとバナー。原本は`bin/wordpress-org-assets/`のSVGで、
+  `render.sh`がPNGを作る（`bash bin/wordpress-org-assets/render.sh`）。配布物には含めない
 - 仕様の詳細は docs/superpowers/specs/ と readme.txt を正とする
 
 ## 開発ルール（プロジェクト固有）

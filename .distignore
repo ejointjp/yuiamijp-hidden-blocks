@@ -3,6 +3,7 @@
 /.superpowers
 /bin
 /docs
+/.wordpress-org
 /node_modules
 /tests
 .distignore
