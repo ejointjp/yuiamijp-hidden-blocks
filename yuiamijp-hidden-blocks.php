@@ -6,6 +6,7 @@
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Author: Takashi Fujisaki
+ * Author URI: https://yuiami.jp
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: yuiamijp-hidden-blocks
