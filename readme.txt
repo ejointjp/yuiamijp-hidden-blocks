@@ -3,7 +3,7 @@ Contributors: ejointjp
 Tags: blocks, schedule, visibility, hide, date
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -74,6 +74,9 @@ Building it yourself needs Node.js and pnpm:
 The build runs @wordpress/scripts and writes `build/index.js`, `build/index.css`, `build/index-rtl.css` and `build/index.asset.php`. The plugin reads its script dependencies and version from `build/index.asset.php`, so the editor only picks up a change after a build.
 
 == Changelog ==
+
+= 1.0.2 =
+* Compatible with WordPress 7.2.
 
 = 1.0.1 =
 * Hidden blocks are no longer dimmed while you edit them (when the block or a block inside it is selected). The grey outline and hidden icon stay, so you can still tell the block is hidden.
