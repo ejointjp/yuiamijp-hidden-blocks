@@ -3,3 +3,6 @@
 .phpcs-cache
 .DS_Store
 *.zip
+
+# Internal docs (the files already committed stay tracked)
+/docs

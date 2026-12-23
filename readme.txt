@@ -64,7 +64,9 @@ The site timezone from Settings → General.
 
 == Development ==
 
-The editor script in `build/` is compiled from the sources in `src/`, which ship with this plugin. Building it yourself needs Node.js and pnpm:
+The editor script in `build/` is compiled from the sources in `src/`, which ship with this plugin. The full repository is on GitHub: https://github.com/ejointjp/yuiamijp-hidden-blocks
+
+Building it yourself needs Node.js and pnpm:
 
 `pnpm install`
 `pnpm build`

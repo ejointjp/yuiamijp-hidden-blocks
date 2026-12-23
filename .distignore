@@ -12,6 +12,7 @@
 .phpcs-cache
 .phpcs.xml.dist
 CLAUDE.md
+/README.md
 pnpm-lock.yaml
 pnpm-workspace.yaml
 *.zip

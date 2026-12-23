@@ -48,8 +48,10 @@ slugと識別子はドットを使えないので`yuiamijp`と書く。ブロッ
 - **`src/` を触ったら `pnpm build` を通すこと。** enqueue は `build/index.asset.php` から
   依存と版を読むため、ビルドしないと変更が反映されない
 - 配布物は `build/` `languages/` に加えて `src/` と `package.json` を含む（.distignore 参照）。
-  wordpress.org のガイドライン4がビルド前のソースとビルド手順への公開アクセスを求めており、
-  GitHub リポジトリが private のため配布物側に同梱して満たしている
+  wordpress.org のガイドライン4がビルド前のソースとビルド手順への公開アクセスを求めているので
+  同梱する。同じソースはGitHubでも公開していて、readme.txtのDevelopment節で案内している
+- このリポジトリは公開している。設計書や計画書などの内部文書は`docs/private`（非公開の
+  internal-docsへのリンク）に置き、`docs/`にはコミットしない。コミット済みの4件はそのまま残す
 - `languages/`から配布物に入れるのは`.pot`だけ。`.po` / `.mo` / `.json` / `.l10n.php`は
   translate.wordpress.orgが言語パックとして配信するので同梱しない（初回審査で指摘された）。
   `.pot`を残すのは、`Domain Path`が指す`languages/`を配布物に残すため
